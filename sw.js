@@ -1,5 +1,5 @@
 /* Keeps the app working with no signal. Bump VERSION when you replace index.html. */
-var VERSION = "tracker-v3";
+var VERSION = "tracker-v6";
 var SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", function (e) {

@@ -466,6 +466,11 @@ button.pav:focus-visible { outline: 3px solid var(--c-save); outline-offset: 2px
 .logoprev .plogo { width: 34px; height: 34px; }
 .logoprev svg { display: block; }
 
+/* quick add */
+.actionrow { display: flex; justify-content: flex-end; margin: -2px 0 14px; }
+.actionrow .btn { padding: 12px 26px; font-size: 16px; border-radius: 16px; }
+@media (max-width: 520px) { .actionrow .btn { width: 100%; padding: 14px 20px; } }
+
 /* budgets, years, transactions */
 .spendgrid2 { display: grid; gap: 12px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 .spendgrid2 .card2 { margin-bottom: 0; }
@@ -630,6 +635,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .mpop { left: 0; right: 0; width: auto; max-width: none; }
 }
 @media (max-width: 360px) { .topbar h1 { font-size: 22px; } .hero .hv { font-size: 34px; } }
+
+@media (max-width: 860px) {
+  .newcatwrap input { font-size: 16px; }
+}
 </style>
 </head>
 <body>
@@ -703,10 +712,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
     <div class="view" id="v-spend" hidden>
       <div class="glass hero" id="hero"></div>
+      <div class="actionrow"><button class="btn primary" id="addExpense" type="button">Add expense</button></div>
       <div class="spendgrid2">
         <div class="glass card2 sbud"><div class="sbudin">
-          <div class="cardhead"><h3>Budgets</h3><div class="hright"><span class="small" id="budgetNote"></span><button class="catchip catadd" id="newBudget" type="button">Add</button></div></div>
-          <p class="hint" id="budHint">Tap a budget to see its expenses and add new ones.</p>
+          <div class="cardhead"><h3>Budgets</h3><div class="hright"><span class="small" id="budgetNote"></span><button class="catchip catadd" id="newBudget" type="button">Set budget</button></div></div>
+          <p class="hint" id="budHint">Tap a category to see its expenses or to set a monthly budget for it.</p>
           <div id="budgets"></div>
         </div></div>
         <div class="glass card2">
@@ -1220,10 +1230,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   }
   function fillBudgets(box, limit) {
     var r = C.rows[S.sel], rows = budgetRows(r);
-    if (!rows.length) { box.appendChild(el("p", "hint", "No budgets yet. Tap + Add to create one, then add your expenses inside it.")); return false; }
+    if (!rows.length) { box.appendChild(el("p", "hint", "Nothing here yet. Tap Add expense above and your categories will show up here by themselves.")); return false; }
     rows.slice(0, limit).forEach(function (o) {
       var over = o.b > 0 && o.s > o.b, pct = o.b > 0 ? Math.min(1, o.s / o.b) : 0, c = catColor(o.n);
-      var sub = o.i < 0 ? "No budget yet" : (o.b > 0 ? (over ? short(o.s - o.b) + " over" : short(o.b - o.s) + " left") : "No limit");
+      var sub = (o.i < 0 || !(o.b > 0)) ? "No budget set" : (over ? short(o.s - o.b) + " over" : short(o.b - o.s) + " left");
       if (o.cnt) sub += " · " + o.cnt + (o.cnt === 1 ? " expense" : " expenses");
       var d = el("div", "bud tap"); d.tabIndex = 0; d.setAttribute("role", "button"); d.setAttribute("aria-label", "Open " + o.n);
       d.innerHTML = "<div class='budtop'><span class='bn'><i class='dot' style='background:" + c + "'></i>" + esc(o.n) + "</span><b>" + short(o.s) + (o.b > 0 ? " of " + short(o.b) : "") + "</b></div>" +
@@ -1590,6 +1600,72 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     act.appendChild(del); right.appendChild(setupBtn("Done", "primary", closeModal)); act.appendChild(right); b.appendChild(act);
   }
 
+  /* quick add: amount, optional name, tap a category */
+  function catChoices() {
+    var names = [], seen = {};
+    function add(n) { n = (n || "").trim(); if (n && !seen[n.toLowerCase()]) { seen[n.toLowerCase()] = 1; names.push(n); } }
+    S.budgets.forEach(function (x) { add(x.n); });
+    S.expenses.slice().sort(function (a, b) { return (b.t || 0) - (a.t || 0); }).forEach(function (x) { add(x.c); });
+    DEFAULT_CATS.forEach(add);
+    return names;
+  }
+  function drawAddExpense(preset) {
+    var r = C.rows[S.sel]; if (!r) { closeModal(); return; }
+    var names = catChoices();
+    var cat = preset || (S.lastCat && names.indexOf(S.lastCat) >= 0 ? S.lastCat : names[0]);
+    if (names.indexOf(cat) < 0) names.unshift(cat);
+    var b = $("mBody"); b.innerHTML = "";
+    var h = el("h2", null, "Add expense"); h.id = "mTitle"; b.appendChild(h);
+    b.appendChild(el("p", "dsub", r.full + " " + S.year));
+    var amt = el("input", "amtbig"); amt.inputMode = "decimal"; amt.autocomplete = "off"; amt.placeholder = "₦0"; amt.setAttribute("aria-label", "Expense amount");
+    amt.style.marginTop = "12px"; b.appendChild(amt);
+    var l2 = el("label", "field", "What for (optional)");
+    var nm = el("input"); nm.maxLength = 40; nm.autocomplete = "off"; nm.placeholder = "e.g. Tithe"; l2.appendChild(nm); b.appendChild(l2);
+    b.appendChild(el("div", "catlabel", "Category"));
+    var box = el("div", "catchips"); box.setAttribute("role", "group"); box.setAttribute("aria-label", "Category"); b.appendChild(box);
+    function drawChips() {
+      box.innerHTML = "";
+      names.forEach(function (n) {
+        var c = el("button", "catchip"); c.type = "button"; c.setAttribute("aria-pressed", n === cat ? "true" : "false");
+        var d = el("i", "dot"); d.style.background = catColor(n); c.appendChild(d); c.appendChild(document.createTextNode(n));
+        c.addEventListener("click", function () { cat = n; drawChips(); });
+        box.appendChild(c);
+      });
+      var nb = el("button", "catchip catadd addhover", "New"); nb.type = "button"; nb.addEventListener("click", showNew); box.appendChild(nb);
+    }
+    function showNew() {
+      var wrap = el("span", "newcatwrap"), inp = el("input");
+      inp.maxLength = 24; inp.placeholder = "Category name"; inp.autocomplete = "off"; inp.setAttribute("aria-label", "New category name");
+      var ok = el("button", "catchip catok", "Add"); ok.type = "button";
+      function commit() {
+        var t = inp.value.trim().slice(0, 24);
+        if (t) { var hit = names.filter(function (x) { return x.toLowerCase() === t.toLowerCase(); })[0]; if (hit) cat = hit; else { names.push(t); cat = t; } }
+        drawChips();
+      }
+      ok.addEventListener("click", commit);
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); commit(); } else if (e.key === "Escape") { e.preventDefault(); drawChips(); } });
+      wrap.appendChild(inp); wrap.appendChild(ok); box.replaceChild(wrap, box.lastChild); inp.focus();
+    }
+    drawChips();
+    var info = el("div", "depinfo"); b.appendChild(info);
+    function typed() { var v = parseAmt(amt.value); return (isNaN(v) || v <= 0) ? 0 : v; }
+    function upd() {
+      var v = typed(), after = r.left - v;
+      info.className = "depinfo" + (v > 0 && after < 0 ? " over" : "");
+      info.textContent = v > 0 ? (after < 0 ? "That’s " + raw(-after) + " more than you have left this month." : "You’ll have " + raw(after) + " left to spend.") : "";
+    }
+    function add() {
+      var v = typed(); if (!v) { amt.focus(); return; }
+      S.expenses.unshift({n: nm.value.trim() || cat, p: r.p, a: v, c: cat, t: Date.now()});
+      S.lastCat = cat; save(); closeModal(); update();
+    }
+    amt.addEventListener("input", function () { fmtLive(amt); upd(); });
+    [amt, nm].forEach(function (i) { i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); add(); } }); });
+    var act = el("div", "mact");
+    act.appendChild(setupBtn("Cancel", "", closeModal)); act.appendChild(setupBtn("Add expense", "primary", add)); b.appendChild(act);
+    try { amt.focus(); } catch (e) {}
+  }
+
   /* full list pop-up ("See more") */
   function drawFullList(title, build) {
     var b = $("mBody"); b.innerHTML = "";
@@ -1628,7 +1704,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     var sum = el("div", "bsum");
     sum.innerHTML = "<div class='bamt'><b>" + short(spent) + "</b>" + (bud && bud.a > 0 ? " of " + short(bud.a) : "") + "</div>" +
       (bud && bud.a > 0 ? "<div class='gbar' style='margin-top:6px'><span style='width:" + Math.round(pct * 100) + "%;background:" + (over ? "var(--warn)" : c) + "'></span></div>" : "") +
-      "<div class='budsub" + (over ? " over" : "") + "'>" + (!bud ? "No budget set yet. Tap the pencil to set one." : (bud.a > 0 ? (over ? short(spent - bud.a) + " over" : short(bud.a - spent) + " left") : "No limit set")) + "</div>";
+      "<div class='budsub" + (over ? " over" : "") + "'>" + ((!bud || !(bud.a > 0)) ? "No budget set. Tap the pencil to set a monthly amount." : (bud.a > 0 ? (over ? short(spent - bud.a) + " over" : short(bud.a - spent) + " left") : "No limit set")) + "</div>";
     b.appendChild(sum);
     var eh = el("div", "cardhead"); eh.style.marginTop = "18px"; eh.appendChild(el("h3", null, "Expenses"));
     var addTop = el("button", "catchip catadd addhover", "Add"); addTop.type = "button"; eh.appendChild(addTop); b.appendChild(eh);
@@ -1654,7 +1730,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     function add() {
       var v = typed(); if (!v) { amt.focus(); return; }
       S.expenses.unshift({n: nm.value.trim() || name, p: r.p, a: v, c: name, t: Date.now()});
-      save(); update(); drawBudgetDetail(name, true);
+      save(); update(); drawBudgetDetail(name);
     }
     amt.addEventListener("input", function () { fmtLive(amt); upd(); });
     nm.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); amt.focus(); } });
@@ -1678,9 +1754,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     var existing = idx >= 0 ? S.budgets[idx] : null;
     var item = existing || {n: preset || "", a: 0}, curName = (item.n || "").trim();
     var b = $("mBody"); b.innerHTML = "";
-    var h = el("h2", null, existing ? "Edit budget" : "New budget"); h.id = "mTitle"; b.appendChild(h);
-    b.appendChild(el("p", "hint", "A budget groups your expenses, like Church or Food. The amount is optional, so leave it empty if you don’t know it yet."));
-    var l1 = el("label", "field", "Name");
+    var h = el("h2", null, existing ? "Edit budget" : (preset ? "Set budget for " + preset : "Set a budget")); h.id = "mTitle"; b.appendChild(h);
+    b.appendChild(el("p", "hint", existing ? "Change the monthly amount, or rename this category." : "The most you plan to spend on this each month. A bar will show how much is left."));
+    var l1 = el("label", "field", "Category");
     var nameIn = el("input"); nameIn.maxLength = 30; nameIn.autocomplete = "off"; nameIn.placeholder = "e.g. Church"; nameIn.value = item.n;
     nameIn.addEventListener("input", function () {
       item.n = nameIn.value;
@@ -1693,9 +1769,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       save(); update();
     });
     l1.appendChild(nameIn); b.appendChild(l1);
-    if (!existing) {
-      var used = {}; S.budgets.forEach(function (x) { used[(x.n || "").trim().toLowerCase()] = 1; });
-      var ideas = DEFAULT_CATS.filter(function (c) { return !used[c.toLowerCase()]; });
+    if (!existing && !preset) {
+      var used = {}; S.budgets.forEach(function (x) { if (x.a > 0) used[(x.n || "").trim().toLowerCase()] = 1; });
+      var ideas = catChoices().filter(function (c) { return !used[c.toLowerCase()]; });
       if (ideas.length) {
         var sg = el("div", "catchips");
         ideas.forEach(function (c) {
@@ -1706,7 +1782,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         b.appendChild(sg);
       }
     }
-    var l2 = el("label", "field", "Monthly amount (optional)");
+    var l2 = el("label", "field", "Monthly amount");
     var amtIn = el("input"); amtIn.inputMode = "decimal"; amtIn.autocomplete = "off"; amtIn.placeholder = "e.g. 80,000";
     bindAmt(amtIn, function () { return item.a; }, function (v) { item.a = v; });
     if (!item.a && !S.hide) amtIn.value = "";
@@ -1717,12 +1793,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       act.appendChild(setupBtn("Done", "primary", function () { var n = (item.n || "").trim() || curName; if (after) after(n); else closeModal(); }));
     } else {
       act.appendChild(setupBtn("Cancel", "", function () { if (after) after(null); else closeModal(); }));
-      act.appendChild(setupBtn("Add budget", "primary", function () {
+      act.appendChild(setupBtn("Save budget", "primary", function () {
         var nm = nameIn.value.trim().slice(0, 30);
         if (!nm) { nameIn.focus(); return; }
+        if (!(item.a > 0)) { amtIn.focus(); return; }
         var dupe = S.budgets.filter(function (x) { return (x.n || "").trim().toLowerCase() === nm.toLowerCase(); })[0];
-        if (dupe) nm = (dupe.n || "").trim(); else { S.budgets.push({n: nm, a: item.a || 0}); save(); }
-        update();
+        if (dupe) { dupe.a = item.a; nm = (dupe.n || "").trim(); } else S.budgets.push({n: nm, a: item.a});
+        save(); update();
         if (after) after(nm); else closeModal();
       }));
     }
@@ -2102,6 +2179,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       t.scrollLeft += e.deltaY; e.preventDefault();
     }, {passive: false});
     $("settingsBtn").addEventListener("click", function () { openModal(drawSettings); });
+    $("addExpense").addEventListener("click", function () { openModal(function () { drawAddExpense(); }); });
     $("newBudget").addEventListener("click", function () {
       openModal(function () { drawBudget(-1, "", function (n) { if (n) drawBudgetDetail(n); else closeModal(); }); });
     });

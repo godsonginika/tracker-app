@@ -15,5 +15,5 @@ TRACKER - put it on your phone as an app (no sign-in)
 
 Your numbers are saved on the phone itself. They are not sent anywhere.
 
-If you change index.html later, open sw.js and change "tracker-v3" to
-"tracker-v4" so phones pick up the new version.
+If you change index.html later, open sw.js and change "tracker-v6" to
+"tracker-v7" so phones pick up the new version.
