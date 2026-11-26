@@ -188,6 +188,10 @@ label.field input, label.field select, .row input, .row select {
 
 .greetsub { margin: -8px 0 16px; color: var(--muted); font-size: 15px; }
 .topbar h1 { overflow-wrap: anywhere; }
+.tbtitle { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brandmark { flex: none; width: 42px; height: 42px; display: inline-flex; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .18)); }
+.brandmark svg { width: 100%; height: 100%; display: block; }
+@media (max-width: 360px) { .brandmark { width: 36px; height: 36px; } }
 
 /* modal */
 .modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; }
@@ -466,6 +470,26 @@ button.pav:focus-visible { outline: 3px solid var(--c-save); outline-offset: 2px
 .logoprev .plogo { width: 34px; height: 34px; }
 .logoprev svg { display: block; }
 
+/* repeating items + salary */
+.rep { display: flex; align-items: center; gap: 8px; margin: 12px 0 2px; font-size: 13px; line-height: 1; color: var(--muted); cursor: pointer; }
+.rep input { -webkit-appearance: none; appearance: none; flex: none; width: 16px; height: 16px; margin: 0; border-radius: 50%; border: 1.5px solid var(--muted); background: transparent center / 72% no-repeat; cursor: pointer; transition: background-color .25s ease, border-color .25s ease; }
+.rep input:checked { background-color: var(--c-save); border-color: var(--c-save); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"] .rep input:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23060D1A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.rep input:focus-visible { outline: 3px solid var(--c-save); outline-offset: 2px; }
+.amtwrap { position: relative; }
+.amtwrap .amtbig { margin-top: 0; padding-right: 112px; }
+.modebtn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 44px; height: 36px; border-radius: 12px; border: 1px solid var(--edge); background: var(--field); color: var(--c-save); font-family: "Afacad", sans-serif; font-weight: 700; font-size: 21px; line-height: 1; cursor: pointer; transition: background-color .25s ease, color .25s ease; }
+.modebtn:hover, .amtwrap.pctmode .modebtn { background: var(--c-save); color: var(--bg); border-color: var(--c-save); }
+.salrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.salv b { font-family: "Afacad", sans-serif; font-size: 28px; font-weight: 700; color: var(--ink); display: block; line-height: 1.2; }
+.salv small { color: var(--muted); font-size: 13px; }
+.salstep { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.salmonth { font-family: "Afacad", sans-serif; font-size: 22px; font-weight: 700; }
+
+.modeseg { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 15px; border: 1px solid var(--edge); background: var(--field); }
+.modeseg button { width: 38px; height: 32px; border: 0; border-radius: 11px; background: transparent; color: var(--muted); font-family: "Afacad", sans-serif; font-weight: 700; font-size: 19px; line-height: 1; cursor: pointer; transition: background-color .25s ease, color .25s ease; }
+.modeseg button[aria-pressed="true"] { background: var(--c-save); color: var(--bg); }
+
 /* quick add */
 .actionrow { display: flex; justify-content: flex-end; margin: -2px 0 14px; }
 .actionrow .btn { padding: 12px 26px; font-size: 16px; border-radius: 16px; }
@@ -582,7 +606,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .content { max-width: 720px; margin: 0 auto; }
   .topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 12px; margin-bottom: 14px; }
   .tools { display: contents; }
-  .topbar h1 { grid-column: 1; grid-row: 1; }
+  .tbtitle { grid-column: 1; grid-row: 1; }
   .acts { grid-column: 2; grid-row: 1; gap: 6px; }
   .monthpick { grid-column: 1 / -1; grid-row: 2; width: 100%; }
   .mpick { flex: 1; min-width: 0; }
@@ -655,7 +679,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
   <main class="content">
     <header class="topbar">
-      <h1 id="viewTitle">Overview</h1>
+      <div class="tbtitle"><span class="brandmark" id="brandMark"><svg viewBox="0 0 120 120" role="img" aria-label="Tracker logo"><rect width="120" height="120" rx="27" fill="#0B1626"/><rect x="26" y="32" width="68" height="18" rx="9" fill="#34D399"/><rect x="51" y="32" width="18" height="58" rx="9" fill="#34D399"/><circle cx="92" cy="86" r="9" fill="#F2F7FB"/></svg></span><h1 id="viewTitle">Overview</h1></div>
       <div class="tools">
         <div class="monthpick" id="monthpick">
           <button type="button" id="prev" aria-label="Previous month">‹</button>
@@ -730,6 +754,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
             <input class="amtbig" id="gdAmt" placeholder="₦0" inputmode="decimal" aria-label="Amount to add to a goal" autocomplete="off">
             <div class="catlabel">Goal</div>
             <div class="catchips" id="gdGoals" role="group" aria-label="Goal"></div>
+            <label class="rep"><input type="checkbox" id="gdRepeat"> Repeat every month</label>
             <div class="addrow3">
               <div class="depinfo" id="gdInfo"></div>
               <button class="catchip catadd" id="gdAdd" type="button">Add money</button>
@@ -746,6 +771,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
           </div>
         </div>
       </div>
+      <section>
+        <div class="glass card2">
+          <div class="cardhead"><h3>Repeats every month</h3><div class="hright"><span class="small" id="recNote"></span><button class="catchip catadd addhover" id="newRecurring" type="button">Add</button></div></div>
+          <p class="hint">These are added for you at the start of each month.</p>
+          <div id="recList"></div>
+        </div>
+      </section>
       <section>
         <div class="cardhead"><h2>Transactions</h2><span class="small" id="exTotal"></span></div>
         <div class="glass card2" id="exList"></div>
@@ -793,7 +825,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
   function defaults() {
     return {
-      name: "", salary: 0, year: new Date().getFullYear(), sel: new Date().getMonth(),
+      name: "", salary: 0, salaryHist: [], recurring: [], skips: [], year: new Date().getFullYear(), sel: new Date().getMonth(),
       budgets: [], expenses: [], extras: [], goals: [], deposits: [], places: [],
       setupDone: false
     };
@@ -811,6 +843,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   function migrate() {
     var d = defaults();
     Object.keys(d).forEach(function (k) { if (S[k] === undefined) S[k] = d[k]; });
+    if (!S.salaryHist.length && S.salary > 0) S.salaryHist = [{p: 0, a: S.salary}];
     if (S.rentT !== undefined || S.emT !== undefined || S.movT !== undefined || S.savT !== undefined) {
       var old = [["r", "rentT", "Rent fund", "balRent"], ["m", "movT", "Moving fund", ""], ["e", "emT", "Emergency fund", "balEm"], ["s", "savT", "Savings", ""]];
       old.forEach(function (k) {
@@ -890,6 +923,52 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 
   var C = null;
+  function nowPeriod() { var d = new Date(); return d.getFullYear() * 12 + d.getMonth(); }
+  function salaryAt(p) {
+    var h = S.salaryHist;
+    if (!h || !h.length) return S.salary || 0;
+    var a = h[0].a;
+    for (var i = 0; i < h.length; i++) if (h[i].p <= p) a = h[i].a;
+    return a;
+  }
+  function setSalaryFrom(a, p) {
+    var h = (S.salaryHist || []).slice();
+    if (!h.length) p = 0;
+    h = h.filter(function (x) { return x.p !== p; }); h.push({p: p, a: a});
+    h.sort(function (x, y) { return x.p - y.p; });
+    S.salaryHist = h; S.salary = h[h.length - 1].a;
+  }
+  function incomeAt(p) {
+    var t = salaryAt(p);
+    S.extras.forEach(function (x) { if (x.p === p) t += (x.a || 0); });
+    return t;
+  }
+  function recAmount(r, p) { return r.mode === "pct" ? Math.round((r.pct || 0) / 100 * incomeAt(p)) : (r.a || 0); }
+  function applyRecurring() {
+    var nowP = nowPeriod(), changed = false;
+    function periodStart(p) { return new Date(Math.floor(p / 12), p % 12, 1).getTime(); }
+    ["inc", "exp", "dep"].forEach(function (kind) {
+      S.recurring.forEach(function (r) {
+        if (r.kind !== kind || r.paused) return;
+        var list = kind === "exp" ? S.expenses : (kind === "dep" ? S.deposits : S.extras);
+        if (kind === "dep" && !goalById(r.g)) return;
+        for (var p = r.from; p <= nowP; p++) {
+          if (S.skips.some(function (k) { return k.r === r.id && k.p === p; })) continue;
+          var ex = list.filter(function (x) { return x.rid === r.id && x.p === p; })[0];
+          if (!ex) {
+            var e = {p: p, a: recAmount(r, p), rid: r.id, t: periodStart(p)};
+            if (kind === "exp") { e.n = r.n; e.c = r.c; } else if (kind === "dep") e.g = r.g; else e.n = r.n;
+            if (r.mode === "pct") e.pct = r.pct;
+            list.push(e); changed = true;
+          } else if (ex.pct && !ex.fixed && p >= nowP) {
+            var na = Math.round(ex.pct / 100 * incomeAt(p));
+            if (na !== ex.a) { ex.a = na; changed = true; }
+          }
+        }
+      });
+    });
+    if (changed) save();
+  }
   function goalById(id) { return S.goals.filter(function (g) { return g.id === id; })[0]; }
   function gcolor(g) { return "var(--k" + (((g.c || 0) % 8) + 1) + ")"; }
   function nextColor() {
@@ -909,7 +988,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       S.expenses.forEach(function (x) { if (x.p === p) spent += (x.a || 0); });
       S.deposits.forEach(function (x) { if (x.p === p && bal[x.g] !== undefined) { deps[x.g] = (deps[x.g] || 0) + (x.a || 0); dep += (x.a || 0); } });
       S.goals.forEach(function (g) { bal[g.id] += (deps[g.id] || 0); bals[g.id] = bal[g.id]; total += bal[g.id]; });
-      var inc = S.salary + extra;
+      var inc = salaryAt(p) + extra;
       rows.push({mi: i, p: p, label: MONTHS[i], full: FULL[i], inc: inc, extra: extra, spent: spent, dep: dep, deps: deps, bals: bals, total: total, left: inc - dep - spent});
     }
     return {living: budgetTotal, rows: rows};
@@ -1183,14 +1262,20 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     var row = C.rows[S.sel]; if (!row || !goalById(gdSel)) return;
     var v = parseAmt($("gdAmt").value);
     if (isNaN(v) || v <= 0) { $("gdAmt").focus(); return; }
-    S.deposits.unshift({g: gdSel, p: row.p, a: v, t: Date.now()});
+    var dep = {g: gdSel, p: row.p, a: v, t: Date.now()};
+    if ($("gdRepeat").checked) {
+      var rec = {id: newId(), kind: "dep", g: gdSel, mode: "fixed", a: v, pct: 0, from: row.p, paused: false};
+      S.recurring.push(rec); dep.rid = rec.id; $("gdRepeat").checked = false;
+    }
+    S.deposits.unshift(dep);
     $("gdAmt").value = ""; save(); update(); $("gdAmt").focus();
   }
   function addExtra() {
     var row = C.rows[S.sel]; if (!row) return;
     var v = parseAmt($("inAmt").value);
     if (isNaN(v) || v <= 0) { $("inAmt").focus(); return; }
-    S.extras.unshift({n: $("inName").value.trim() || "Extra money", p: row.p, a: v, t: Date.now()});
+    var ex = {n: $("inName").value.trim() || "Extra money", p: row.p, a: v, t: Date.now()};
+    S.extras.unshift(ex);
     $("inName").value = ""; $("inAmt").value = ""; save(); update(); $("inName").focus();
   }
   function pendingNum(id) { var v = parseAmt($(id).value); return (isNaN(v) || v <= 0) ? 0 : v; }
@@ -1259,7 +1344,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     if (!items.length) { box.appendChild(el("p", "hint", "Nothing yet for " + r.full + ".")); return false; }
     items.slice(0, limit).forEach(function (it) {
       var li = el("div", "li"), dt = el("i", "dot"); dt.style.background = it.color; li.appendChild(dt);
-      var nm = el("span", "ln2", it.title); nm.appendChild(el("small", null, it.sub)); li.appendChild(nm);
+      var nm = el("span", "ln2", it.title); nm.appendChild(el("small", null, it.sub + (it.x.rid ? " · Repeats monthly" : ""))); li.appendChild(nm);
       li.appendChild(el("b", it.k === "inc" ? "pos" : null, (it.k === "inc" ? "+" : "") + short(it.a)));
       var chev = el("span", "pchev2"); chev.innerHTML = ICON_CHEV; li.appendChild(chev);
       li.className = "li tap"; li.tabIndex = 0; li.setAttribute("role", "button"); li.setAttribute("aria-label", "Open " + it.title);
@@ -1288,6 +1373,27 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     rowsEls.slice(keep).forEach(function (e) { e.remove(); });
     if (rowsEls.length > keep) addMore(bb, "Budgets", fillBudgets);
   }
+  function fillRecurring(box, limit) {
+    var rs = S.recurring;
+    if (!rs.length) { box.appendChild(el("p", "hint", "Nothing repeats yet. Turn on Repeat every month when you add an expense, a payment to a goal, or extra money.")); return false; }
+    rs.slice(0, limit).forEach(function (x) {
+      var g = x.kind === "dep" ? goalById(x.g) : null;
+      var color = x.kind === "exp" ? catColor(x.c || "Other") : (g ? gcolor(g) : "var(--c-save)");
+      var title = x.kind === "dep" ? (g ? (g.n || "Goal") : "Goal") : x.n;
+      var sub = x.kind === "exp" ? (x.c || "Other") + (x.mode === "pct" ? " · " + x.pct + "% of income" : "") : (x.kind === "dep" ? "Added to goal" : "Extra money");
+      if (x.paused) sub += " · Paused";
+      var li = el("div", "li tap"), dt = el("i", "dot"); dt.style.background = color; li.appendChild(dt);
+      var nm = el("span", "ln2", title); nm.appendChild(el("small", null, sub)); li.appendChild(nm);
+      li.appendChild(el("b", x.kind === "inc" ? "pos" : null, x.mode === "pct" ? x.pct + "%" : short(x.a)));
+      var chev = el("span", "pchev2"); chev.innerHTML = ICON_CHEV; li.appendChild(chev);
+      li.tabIndex = 0; li.setAttribute("role", "button"); li.setAttribute("aria-label", "Open " + title);
+      var openIt = function () { openModal(function () { drawRecurring(x.id); }); };
+      li.addEventListener("click", openIt);
+      li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openIt(); } });
+      box.appendChild(li);
+    });
+    return rs.length > limit;
+  }
   function renderSpend() {
     var r = C.rows[S.sel]; if (!r) return;
     var pi = pendingNum("inAmt"), pd = S.goals.length ? pendingNum("gdAmt") : 0, depNow = r.dep + pd;
@@ -1302,7 +1408,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       "<div class='hl'>" + (over ? "You’ve gone over in " : "Left to spend in ") + esc(r.full + " " + S.year) + "</div>" +
       "<div class='hv" + (over ? " neg" : "") + "'>" + moneyS(left) + "</div>" +
       "<div class='hbar" + (over ? " over" : "") + "' role='img' aria-label='Share of your money used'><span style='width:" + Math.round(pct * 100) + "%'></span></div>" +
-      "<div class='hrow'><span>Salary<b>" + money(S.salary) + "</b></span>" +
+      "<div class='hrow'><span>Salary<b>" + money(salaryAt(r.p)) + "</b></span>" +
       (extra > 0 ? "<span>Extra<b>+" + money(extra) + "</b></span>" : "") +
       "<span>Total this month<b>" + money(inc) + "</b></span>" +
       "<span>Added to goals<b>" + money(depNow) + "</b></span><span>Spent<b>" + money(r.spent) + "</b></span></div>" +
@@ -1314,6 +1420,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     var rows = budgetRows(r), btot = S.budgets.reduce(function (t, x) { return t + (x.a || 0); }, 0);
     $("budgetNote").textContent = btot > 0 ? "Total " + short(btot) : "";
     fitBudgetCard($("budgets"));
+    var rtot = 0;
+    S.recurring.forEach(function (x) { if (!x.paused && x.kind !== "inc") rtot += recAmount(x, r.p); });
+    $("recNote").textContent = rtot > 0 ? "About " + short(rtot) + " a month" : "";
+    var rl = $("recList"); rl.innerHTML = "";
+    if (fillRecurring(rl, 4)) addMore(rl, "Repeats every month", fillRecurring);
     var items = txItems(r);
     $("exTotal").textContent = items.length + (items.length === 1 ? " transaction" : " transactions") + " · " + short(r.spent) + " spent";
     var tb = $("exList"); tb.innerHTML = "";
@@ -1580,6 +1691,38 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     try { (existing ? nameIn : nameIn).focus(); } catch (e) {}
   }
 
+  /* a repeating item */
+  function drawRecurring(id) {
+    var x = S.recurring.filter(function (y) { return y.id === id; })[0]; if (!x) { closeModal(); return; }
+    var g = x.kind === "dep" ? goalById(x.g) : null;
+    var b = $("mBody"); b.innerHTML = "";
+    var h = el("h2", null, x.kind === "dep" ? (g ? (g.n || "Goal") : "Goal") : x.n); h.id = "mTitle"; b.appendChild(h);
+    b.appendChild(el("p", "dsub", (x.kind === "exp" ? "Expense in " + (x.c || "Other") : (x.kind === "dep" ? "Added to a goal" : "Extra money")) + " · repeats every month"));
+    b.appendChild(el("p", "hint", "Changes apply from next month. This month stays as it is."));
+    if (x.kind !== "dep") {
+      var l1 = el("label", "field", "Name"), nm = el("input"); nm.maxLength = 40; nm.autocomplete = "off"; nm.value = x.n || "";
+      nm.addEventListener("input", function () { x.n = nm.value; save(); update(); }); l1.appendChild(nm); b.appendChild(l1);
+    }
+    if (x.mode === "pct") {
+      var l2 = el("label", "field", "Percent of my income"), pi = el("input"); pi.inputMode = "decimal"; pi.autocomplete = "off"; pi.value = String(x.pct);
+      pi.addEventListener("input", function () { var n = parseFloat(pi.value.replace(",", ".")); if (!isNaN(n) && n >= 0) { x.pct = Math.min(n, 100); save(); update(); } });
+      l2.appendChild(pi); b.appendChild(l2);
+    } else {
+      var l3 = el("label", "field", "Amount each month"), ai = el("input"); ai.inputMode = "decimal"; ai.autocomplete = "off";
+      bindAmt(ai, function () { return x.a; }, function (v) { x.a = v; }); l3.appendChild(ai); b.appendChild(l3);
+    }
+    var act = el("div", "mactl"), left = el("div", "right"), right = el("div", "right"); left.style.marginLeft = "0";
+    var del = setupBtn("Delete", "", function () {
+      armConfirm(del, "Tap again to delete", function () {
+        S.recurring = S.recurring.filter(function (y) { return y.id !== x.id; }); save(); closeModal(); update();
+      });
+    });
+    left.appendChild(setupBtn(x.paused ? "Resume" : "Pause", "", function () {
+      x.paused = !x.paused; if (!x.paused) x.from = Math.max(x.from, nowPeriod()); save(); update(); drawRecurring(id);
+    }));
+    left.appendChild(del); act.appendChild(left); right.appendChild(setupBtn("Done", "primary", closeModal)); act.appendChild(right); b.appendChild(act);
+  }
+
   /* one transaction */
   function drawTxDetail(it) {
     var b = $("mBody"); b.innerHTML = "";
@@ -1590,10 +1733,18 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     sum.innerHTML = "<div class='bamt'><b>" + (it.k === "inc" ? "+" : "") + short(it.a) + "</b></div>" +
       "<div class='budsub'>" + (it.k === "inc" ? "Added to this month’s money" : (it.k === "dep" ? "Taken out of this month’s spending money" : "Spent from this month’s money")) + "</div>";
     b.appendChild(sum);
+    if (it.x.rid) {
+      var rr = S.recurring.filter(function (y) { return y.id === it.x.rid; })[0];
+      b.appendChild(el("p", "hint", "This one repeats every month." + (it.x.pct && !it.x.fixed ? " It follows " + it.x.pct + "% of that month’s income." : "")));
+      var ml = el("label", "field", "Change this month’s amount"), mi = el("input"); mi.inputMode = "decimal"; mi.autocomplete = "off";
+      bindAmt(mi, function () { return it.x.a; }, function (v) { it.x.a = v; it.x.fixed = true; }); ml.appendChild(mi); b.appendChild(ml);
+      if (rr) b.appendChild(setupBtn("Edit the repeating item", "sm", function () { drawRecurring(rr.id); }));
+    }
     var act = el("div", "mactl"), right = el("div", "right");
-    var del = setupBtn("Delete", "", function () {
+    var del = setupBtn(it.x.rid ? "Delete this month" : "Delete", "", function () {
       armConfirm(del, "Tap again to delete", function () {
         var i = it.list.indexOf(it.x); if (i >= 0) it.list.splice(i, 1);
+        if (it.x.rid) S.skips.push({r: it.x.rid, p: it.x.p});
         save(); closeModal(); update();
       });
     });
@@ -1609,7 +1760,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     DEFAULT_CATS.forEach(add);
     return names;
   }
-  function drawAddExpense(preset) {
+  function drawAddExpense(preset, repeat) {
     var r = C.rows[S.sel]; if (!r) { closeModal(); return; }
     var names = catChoices();
     var cat = preset || (S.lastCat && names.indexOf(S.lastCat) >= 0 ? S.lastCat : names[0]);
@@ -1618,7 +1769,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     var h = el("h2", null, "Add expense"); h.id = "mTitle"; b.appendChild(h);
     b.appendChild(el("p", "dsub", r.full + " " + S.year));
     var amt = el("input", "amtbig"); amt.inputMode = "decimal"; amt.autocomplete = "off"; amt.placeholder = "₦0"; amt.setAttribute("aria-label", "Expense amount");
-    amt.style.marginTop = "12px"; b.appendChild(amt);
+    var amtwrap = el("div", "amtwrap"); amtwrap.style.marginTop = "12px"; amtwrap.appendChild(amt);
+    var mseg = el("div", "modeseg"); mseg.hidden = true; mseg.setAttribute("role", "group"); mseg.setAttribute("aria-label", "Fixed amount or percent of income");
+    var mNg = el("button", null, "₦"), mPc = el("button", null, "%");
+    mNg.type = "button"; mPc.type = "button"; mNg.setAttribute("aria-label", "Fixed amount"); mPc.setAttribute("aria-label", "Percent of income");
+    mseg.appendChild(mNg); mseg.appendChild(mPc); amtwrap.appendChild(mseg); b.appendChild(amtwrap);
     var l2 = el("label", "field", "What for (optional)");
     var nm = el("input"); nm.maxLength = 40; nm.autocomplete = "off"; nm.placeholder = "e.g. Tithe"; l2.appendChild(nm); b.appendChild(l2);
     b.appendChild(el("div", "catlabel", "Category"));
@@ -1647,18 +1802,47 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       wrap.appendChild(inp); wrap.appendChild(ok); box.replaceChild(wrap, box.lastChild); inp.focus();
     }
     drawChips();
+    var repOn = false, mode = "fixed", stash = {fixed: "", pct: ""};
+    var rep = el("label", "rep"), cb = el("input"); cb.type = "checkbox";
+    rep.appendChild(cb); rep.appendChild(document.createTextNode("Repeat every month")); b.appendChild(rep);
     var info = el("div", "depinfo"); b.appendChild(info);
-    function typed() { var v = parseAmt(amt.value); return (isNaN(v) || v <= 0) ? 0 : v; }
+    function pctNow() { var n = parseFloat(String(amt.value).replace(/,/g, "")); return (isNaN(n) || n < 0) ? 0 : Math.min(n, 100); }
+    function typed() {
+      if (repOn && mode === "pct") return Math.round(pctNow() / 100 * incomeAt(r.p));
+      var v = parseAmt(amt.value); return (isNaN(v) || v <= 0) ? 0 : v;
+    }
     function upd() {
       var v = typed(), after = r.left - v;
       info.className = "depinfo" + (v > 0 && after < 0 ? " over" : "");
-      info.textContent = v > 0 ? (after < 0 ? "That’s " + raw(-after) + " more than you have left this month." : "You’ll have " + raw(after) + " left to spend.") : "";
+      var pre = (repOn && mode === "pct" && v > 0) ? pctNow() + "% of " + raw(incomeAt(r.p)) + " is " + raw(v) + ". " : "";
+      info.textContent = v > 0 ? pre + (after < 0 ? "That’s " + raw(-after) + " more than you have left this month." : "You’ll have " + raw(after) + " left to spend.") : "";
     }
+    function setMode(m) {
+      stash[mode] = amt.value; mode = m; amt.value = stash[m] || "";
+      amt.placeholder = m === "pct" ? "0%" : "₦0";
+      mNg.setAttribute("aria-pressed", m === "fixed" ? "true" : "false"); mPc.setAttribute("aria-pressed", m === "pct" ? "true" : "false");
+      upd();
+    }
+    mNg.addEventListener("click", function () { if (mode !== "fixed") setMode("fixed"); amt.focus(); });
+    mPc.addEventListener("click", function () { if (mode !== "pct") setMode("pct"); amt.focus(); });
+    function setRepeat(on) {
+      repOn = on; cb.checked = on; mseg.hidden = !on;
+      mNg.setAttribute("aria-pressed", mode === "fixed" ? "true" : "false"); mPc.setAttribute("aria-pressed", mode === "pct" ? "true" : "false");
+      if (!on && mode === "pct") setMode("fixed"); else upd();
+    }
+    cb.addEventListener("change", function () { setRepeat(cb.checked); });
     function add() {
       var v = typed(); if (!v) { amt.focus(); return; }
-      S.expenses.unshift({n: nm.value.trim() || cat, p: r.p, a: v, c: cat, t: Date.now()});
+      var entry = {n: nm.value.trim() || cat, p: r.p, a: v, c: cat, t: Date.now()};
+      if (repOn) {
+        var pct = mode === "pct" ? pctNow() : 0;
+        var rec = {id: newId(), kind: "exp", n: entry.n, c: cat, mode: mode, a: mode === "fixed" ? v : 0, pct: pct, from: r.p, paused: false};
+        S.recurring.push(rec); entry.rid = rec.id; if (mode === "pct") entry.pct = pct;
+      }
+      S.expenses.unshift(entry);
       S.lastCat = cat; save(); closeModal(); update();
     }
+    if (repeat) setRepeat(true);
     amt.addEventListener("input", function () { fmtLive(amt); upd(); });
     [amt, nm].forEach(function (i) { i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); add(); } }); });
     var act = el("div", "mact");
@@ -1875,6 +2059,56 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     var act = el("div", "mact"); act.appendChild(setupBtn("Cancel", "", function () { drawSettings(); })); act.appendChild(imp); b.appendChild(act);
   }
 
+  /* change salary, from a month onwards */
+  function drawSalary() {
+    var fromP = C.rows[S.sel].p;
+    var b = $("mBody"); b.innerHTML = "";
+    var bk = el("button", "iconback", "‹"); bk.type = "button"; bk.setAttribute("aria-label", "Back"); bk.addEventListener("click", function () { drawSettings(); }); b.appendChild(bk);
+    var h = el("h2", null, "Change salary"); h.id = "mTitle"; b.appendChild(h);
+    b.appendChild(el("p", "hint", "The new amount applies from the month you choose. Earlier months keep the salary they had."));
+    var l1 = el("label", "field", "New monthly take-home");
+    var amt = el("input"); amt.inputMode = "decimal"; amt.autocomplete = "off"; amt.placeholder = commas(salaryAt(fromP));
+    amt.addEventListener("input", function () { fmtLive(amt); }); l1.appendChild(amt); b.appendChild(l1);
+    b.appendChild(el("div", "catlabel", "Starts from"));
+    var st = el("div", "salstep"), lp = el("button", "icon-btn", "‹"), ln = el("button", "icon-btn", "›"), lt = el("span", "salmonth");
+    lp.type = ln.type = "button"; lp.setAttribute("aria-label", "Earlier month"); ln.setAttribute("aria-label", "Later month");
+    function drawMonth() { lt.textContent = plabel(fromP); }
+    lp.addEventListener("click", function () { fromP--; drawMonth(); }); ln.addEventListener("click", function () { fromP++; drawMonth(); });
+    drawMonth(); st.appendChild(lp); st.appendChild(lt); st.appendChild(ln); b.appendChild(st);
+    var msg = el("div", "depinfo"); b.appendChild(msg);
+    b.appendChild(el("h3", null, "Salary history"));
+    var hist = el("div", "hist"); b.appendChild(hist);
+    function drawHist() {
+      hist.innerHTML = "";
+      S.salaryHist.forEach(function (x, i) {
+        var li = el("div", "li"), nm = el("span", "ln2", money(x.a)); nm.appendChild(el("small", null, i === 0 ? "From the start" : "From " + plabel(x.p)));
+        li.appendChild(nm);
+        if (S.salaryHist.length > 1) {
+          var del = el("button", "icon-btn", "×"); del.type = "button"; del.setAttribute("aria-label", "Remove this salary");
+          del.addEventListener("click", function () {
+            armConfirm(del, "Remove?", function () {
+              S.salaryHist.splice(i, 1); if (i === 0 && S.salaryHist.length) S.salaryHist[0].p = 0;
+              S.salary = S.salaryHist[S.salaryHist.length - 1].a; save(); update(); drawSalary();
+            });
+          });
+          li.appendChild(del);
+        }
+        hist.appendChild(li);
+      });
+      if (!S.salaryHist.length) hist.appendChild(el("p", "hint", "No salary saved yet."));
+    }
+    drawHist();
+    var act = el("div", "mact");
+    act.appendChild(setupBtn("Cancel", "", function () { drawSettings(); }));
+    act.appendChild(setupBtn("Save salary", "primary", function () {
+      var v = parseAmt(amt.value);
+      if (isNaN(v) || v <= 0) { amt.focus(); msg.className = "depinfo over"; msg.textContent = "Enter the new amount."; return; }
+      setSalaryFrom(v, fromP); save(); update(); drawSettings();
+    }));
+    b.appendChild(act);
+    try { amt.focus(); } catch (e) {}
+  }
+
   /* settings */
   function drawSettings() {
     var b = $("mBody"); b.innerHTML = "";
@@ -1884,10 +2118,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     var nameIn = el("input"); nameIn.maxLength = 30; nameIn.autocomplete = "given-name"; nameIn.placeholder = "e.g. Tomi";
     bindText(nameIn, function () { return S.name || ""; }, function (v) { S.name = v; });
     l1.appendChild(nameIn); b.appendChild(l1);
-    var l2 = el("label", "field", "Monthly take-home");
-    var sal = el("input"); sal.inputMode = "decimal"; sal.autocomplete = "off";
-    bindAmt(sal, function () { return S.salary; }, function (v) { S.salary = v; });
-    l2.appendChild(sal); b.appendChild(l2);
+    var l2 = el("div", "field fieldbox", "Monthly take-home");
+    var cr = C.rows[S.sel], srow = el("div", "salrow"), sv = el("div", "salv");
+    sv.innerHTML = "<b>" + money(salaryAt(cr.p)) + "</b><small>for " + esc(cr.full + " " + S.year) + "</small>";
+    srow.appendChild(sv); srow.appendChild(setupBtn("Change salary", "sm", function () { drawSalary(); })); l2.appendChild(srow); b.appendChild(l2);
     b.appendChild(el("h3", null, "Backup"));
     b.appendChild(el("p", "hint", "Save a copy of everything, or restore one. Use this to move your numbers to another phone."));
     var bk = el("div", "actions");
@@ -1911,8 +2145,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     openModal(drawSetup);
   }
   function finishSetup() {
-    S.name = setup.name || ""; S.salary = setup.salary;
     var nowP = new Date().getFullYear() * 12 + new Date().getMonth();
+    S.name = setup.name || "";
+    setSalaryFrom(setup.salary, (S.salaryHist && S.salaryHist.length && S.salary > 0) ? nowP : 0);
     setup.extras.forEach(function (x) { S.extras.unshift({n: x.n, p: nowP, a: x.a, t: Date.now()}); });
     S.setupDone = true; save(); closeModal();
     amtInputs = amtInputs.filter(function (x) { return document.body.contains(x.node); });
@@ -1931,7 +2166,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     if (setup.step === 1) {
       h.textContent = "Set up your money";
       b.appendChild(el("p", "hint", "Enter your take-home pay for the month. What you have left is worked out from it."));
-      var l0 = el("label", "field", "Your name (optional)");
+      var l0 = el("label", "field", "Your name");
       var nameIn = el("input"); nameIn.maxLength = 30; nameIn.autocomplete = "given-name"; nameIn.placeholder = "e.g. Tomi"; nameIn.value = setup.name;
       l0.appendChild(nameIn); b.appendChild(l0);
       var l1 = el("label", "field", "Salary (take-home)");
@@ -1941,6 +2176,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       sal.addEventListener("input", function () { fmtLive(sal); });
       function next() {
         var v = parseAmt(sal.value);
+        if (!nameIn.value.trim()) { nameIn.focus(); return; }
         if (isNaN(v) || v <= 0) { sal.focus(); return; }
         setup.name = nameIn.value.trim(); setup.salary = v; setup.step = 2; drawSetup();
       }
@@ -2126,6 +2362,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     });
   }
   function update() {
+    applyRecurring();
     C = compute();
     if (S.sel >= C.rows.length) S.sel = C.rows.length - 1;
     if (S.sel < 0) S.sel = 0;
@@ -2165,6 +2402,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       if (v === h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     $("viewTitle").textContent = titleFor(h);
+    $("brandMark").hidden = (h !== "overview");
     if (h === "overview") renderChart();
     if (h === "spend" && C) renderSpend();
     fadeView();
@@ -2180,6 +2418,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     }, {passive: false});
     $("settingsBtn").addEventListener("click", function () { openModal(drawSettings); });
     $("addExpense").addEventListener("click", function () { openModal(function () { drawAddExpense(); }); });
+    $("newRecurring").addEventListener("click", function () { openModal(function () { drawAddExpense(null, true); }); });
     $("newBudget").addEventListener("click", function () {
       openModal(function () { drawBudget(-1, "", function (n) { if (n) drawBudgetDetail(n); else closeModal(); }); });
     });
@@ -2255,7 +2494,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     S.year = new Date().getFullYear(); S.sel = new Date().getMonth();
     renderPlaceList(); update(); route();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (C) renderSpend(); });
-    if (!S.setupDone) openSetup();
+    if (!(S.name || "").trim() || !(salaryAt(nowPeriod()) > 0)) openSetup();
   }
   init();
 })();
