@@ -18,14 +18,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:#F1F5F9; --bg-a:rgba(16,185,129,.14); --bg-b:rgba(59,130,246,.12); --grid:rgba(15,27,45,.045);
-  --glass:rgba(255,255,255,.95); --edge:rgba(15,27,45,.12); --ink:#0F1B2D; --muted:#586A82; --line:rgba(15,27,45,.11);
+  --bg:#DFE6EF; --bg-a:rgba(16,185,129,.10); --bg-b:rgba(59,130,246,.10); --grid:rgba(15,27,45,.05);
+  --glass:#FFFFFF; --edge:rgba(15,27,45,.16); --ink:#0F1B2D; --muted:#4B5C75; --line:rgba(15,27,45,.14);
   --field:rgba(255,255,255,.9); --warn:#DC2626; --warn-bg:rgba(220,38,38,.09);
   --c-living:#94A3B8; --c-buffer:#CBD5E1; --c-oneoff:#EA580C; --c-rent:#2563EB; --c-emerg:#D97706; --c-save:#047857; --c-move:#0891B2;
   --k1:#047857; --k2:#2563EB; --k3:#D97706; --k4:#EA580C; --k5:#0891B2; --k6:#7C3AED; --k7:#DB2777; --k8:#65A30D;
   --glow:rgba(4,120,87,.18);
-  --cardedge:rgba(15,27,45,.07);
-  --cardshadow:0 22px 44px -24px rgba(37,70,120,.32), 0 2px 8px rgba(37,70,120,.06);
+  --cardedge:rgba(15,27,45,.12); --modalbg:#FFFFFF;
+  --cardshadow:0 1px 2px rgba(15,27,45,.08), 0 16px 32px -16px rgba(30,60,110,.38);
   --wash:radial-gradient(120% 90% at 100% 100%, rgba(16,185,129,.13), transparent 58%), radial-gradient(70% 60% at 100% 0%, rgba(16,185,129,.07), transparent 60%);
   color-scheme: light;
   box-sizing: border-box;
@@ -39,7 +39,7 @@
     --field:rgba(255,255,255,.055); --warn:#F87171; --warn-bg:rgba(248,113,113,.12);
     --c-living:#64748B; --c-buffer:#3B4A63; --c-oneoff:#FB923C; --c-rent:#5B9DFF; --c-emerg:#FBBF24; --c-save:#34D399; --c-move:#22D3EE;
     --k1:#34D399; --k2:#5B9DFF; --k3:#FBBF24; --k4:#FB923C; --k5:#22D3EE; --k6:#A78BFA; --k7:#F472B6; --k8:#A3E635;
-    --glow:rgba(52,211,153,.26);
+    --glow:rgba(52,211,153,.26); --modalbg:#060D1A;
     --cardedge:rgba(52,211,153,.30);
     --cardshadow:0 18px 44px -24px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.05);
     --wash:radial-gradient(120% 90% at 100% 100%, rgba(52,211,153,.17), transparent 58%), radial-gradient(80% 70% at 0% 0%, rgba(52,211,153,.10), transparent 60%);
@@ -52,7 +52,7 @@
   --field:rgba(255,255,255,.055); --warn:#F87171; --warn-bg:rgba(248,113,113,.12);
   --c-living:#64748B; --c-buffer:#3B4A63; --c-oneoff:#FB923C; --c-rent:#5B9DFF; --c-emerg:#FBBF24; --c-save:#34D399; --c-move:#22D3EE;
   --k1:#34D399; --k2:#5B9DFF; --k3:#FBBF24; --k4:#FB923C; --k5:#22D3EE; --k6:#A78BFA; --k7:#F472B6; --k8:#A3E635;
-  --glow:rgba(52,211,153,.26);
+  --glow:rgba(52,211,153,.26); --modalbg:#060D1A;
     --cardedge:rgba(52,211,153,.30);
     --cardshadow:0 18px 44px -24px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.05);
     --wash:radial-gradient(120% 90% at 100% 100%, rgba(52,211,153,.17), transparent 58%), radial-gradient(80% 70% at 0% 0%, rgba(52,211,153,.10), transparent 60%);
@@ -196,7 +196,7 @@ label.field input, label.field select, .row input, .row select {
 /* modal */
 .modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; }
 .mback { position: absolute; inset: 0; background: rgba(5, 8, 20, .6); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
-.mcard { position: relative; width: 100%; max-width: 440px; max-height: 90vh; overflow: auto; padding: 24px; background: var(--bg); border: 1px solid var(--edge); border-radius: 26px; box-shadow: 0 24px 70px rgba(0, 0, 0, .4); }
+.mcard { position: relative; width: 100%; max-width: 440px; max-height: 90vh; overflow: auto; padding: 24px; background: var(--modalbg); border: 1px solid var(--edge); border-radius: 26px; box-shadow: 0 24px 70px rgba(0, 0, 0, .4); }
 .modal.open .mback { animation: mfade .6s ease both; }
 .modal.open .mcard { animation: mrise .7s cubic-bezier(.22, .61, .36, 1) both; }
 @keyframes mfade { from { opacity: 0; } to { opacity: 1; } }
@@ -297,7 +297,7 @@ label.field input, label.field select, .row input, .row select, .notice, .warn {
 .mbtn svg { transition: transform .35s ease; color: var(--muted); }
 .mbtn[aria-expanded="true"] svg { transform: rotate(180deg); }
 .mbtn[aria-expanded="true"] { border-color: var(--c-save); box-shadow: 0 0 14px var(--glow); }
-.mpop { position: absolute; top: calc(100% + 8px); left: 0; z-index: 50; width: 264px; max-width: calc(100vw - 28px); padding: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--bg); border: 1px solid var(--edge); border-radius: 20px; box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
+.mpop { position: absolute; top: calc(100% + 8px); left: 0; z-index: 50; width: 264px; max-width: calc(100vw - 28px); padding: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--modalbg); border: 1px solid var(--edge); border-radius: 20px; box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
 .mpop.open { animation: popin .4s cubic-bezier(.22, .61, .36, 1) both; }
 @keyframes popin { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .mpop button { padding: 10px 0; border-radius: 14px; border: 1px solid transparent; background: var(--field); color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
@@ -314,7 +314,7 @@ label.field input, label.field select, .row input, .row select, .notice, .warn {
 .ddbtn[aria-expanded="true"] { border-color: var(--c-save); box-shadow: 0 0 14px var(--glow); }
 .ddbtn[aria-expanded="true"] svg { transform: rotate(180deg); }
 .row .ddbtn { padding: 9px 10px; font-size: 15px; }
-.ddpop { position: absolute; left: 0; top: calc(100% + 6px); z-index: 60; width: max(100%, 232px); max-width: calc(100vw - 28px); padding: 8px; display: grid; gap: 6px; background: var(--bg); border: 1px solid var(--edge); border-radius: 18px; box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
+.ddpop { position: absolute; left: 0; top: calc(100% + 6px); z-index: 60; width: max(100%, 232px); max-width: calc(100vw - 28px); padding: 8px; display: grid; gap: 6px; background: var(--modalbg); border: 1px solid var(--edge); border-radius: 18px; box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
 .dd.up .ddpop { top: auto; bottom: calc(100% + 6px); }
 .ddpop.open { animation: popin .4s cubic-bezier(.22, .61, .36, 1) both; }
 .ddpop button { padding: 10px 4px; border-radius: 14px; border: 1px solid transparent; background: var(--field); color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
@@ -663,6 +663,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (max-width: 860px) {
   .newcatwrap input { font-size: 16px; }
 }
+
+:root[data-theme="light"] .glass, :root[data-theme="light"] .mcard, :root[data-theme="light"] .mpop, :root[data-theme="light"] .ddpop { --field: rgba(15, 27, 45, .05); }
 </style>
 </head>
 <body>
@@ -740,7 +742,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <div class="spendgrid2">
         <div class="glass card2 sbud"><div class="sbudin">
           <div class="cardhead"><h3>Budgets</h3><div class="hright"><span class="small" id="budgetNote"></span><button class="catchip catadd" id="newBudget" type="button">Set budget</button></div></div>
-          <p class="hint" id="budHint">Tap a category to see its expenses or to set a monthly budget for it.</p>
+          <p class="hint" id="budHint">Budgets belong to one month, so each new month starts empty. Tap a category to see its expenses or to set a budget for this month.</p>
           <div id="budgets"></div>
         </div></div>
         <div class="glass card2">
@@ -873,6 +875,16 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         if (x.p === undefined) { var m = x.m || 0; x.p = (baseYear + (m < sm ? 1 : 0)) * 12 + m; delete x.m; }
       });
     });
+    if (S.budgets.some(function (b) { return b.p === undefined; })) {
+      var nowP0 = nowPeriod(), out = [];
+      S.budgets.forEach(function (b) {
+        if (b.p !== undefined) { out.push(b); return; }
+        var n = (b.n || "").trim(), months = {}; months[nowP0] = 1;
+        S.expenses.forEach(function (x) { if ((x.c || "").trim() === n) months[x.p] = 1; });
+        Object.keys(months).forEach(function (pk) { out.push({n: b.n, a: b.a || 0, p: +pk}); });
+      });
+      S.budgets = out;
+    }
     delete S.start; delete S.months;
     save();
   }
@@ -1101,7 +1113,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   }
   function donutData(r) {
     var spentView = donutMode === "spent", slices = [], budgets = {};
-    S.budgets.forEach(function (x) { var n = (x.n || "").trim(); if (n && x.a > 0) budgets[n] = (budgets[n] || 0) + (x.a || 0); });
+    S.budgets.forEach(function (x) { if (x.p !== r.p) return; var n = (x.n || "").trim(); if (n && x.a > 0) budgets[n] = (budgets[n] || 0) + (x.a || 0); });
     if (spentView) {
       var map = monthSpendByCat(r.p);
       Object.keys(map).sort(function (a, b) { return map[b] - map[a]; }).forEach(function (k) {
@@ -1307,6 +1319,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     var spent = {}, cnt = {}, rows = [], seen = {};
     S.expenses.forEach(function (x) { if (x.p === r.p) { var k = catOf(x); spent[k] = (spent[k] || 0) + (x.a || 0); cnt[k] = (cnt[k] || 0) + 1; } });
     S.budgets.forEach(function (x, bi) {
+      if (x.p !== r.p) return;
       var n = (x.n || "").trim(); if (!n || seen[n]) return;
       seen[n] = {n: n, b: x.a || 0, s: spent[n] || 0, cnt: cnt[n] || 0, i: bi}; rows.push(seen[n]);
     });
@@ -1354,6 +1367,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       box.appendChild(li);
     });
     return items.length > limit;
+  }
+  function copyBudgets(fromP, toP) {
+    S.budgets.filter(function (b) { return b.p === fromP; }).forEach(function (b) {
+      var have = S.budgets.some(function (x) { return x.p === toP && (x.n || "").trim().toLowerCase() === (b.n || "").trim().toLowerCase(); });
+      if (!have) S.budgets.push({n: b.n, a: b.a, p: toP});
+    });
+    save(); update();
   }
   function fitBudgetCard(bb) {
     bb.innerHTML = "";
@@ -1417,9 +1437,15 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     $("inHint").textContent = "Added to " + r.full + ". It raises this month’s total.";
     var gi = $("gdInfo"); gi.className = "depinfo" + (pd > 0 && left < 0 ? " over" : "");
     gi.textContent = pd > 0 ? (left < 0 ? "That’s " + money(-left) + " more than you have left this month." : "You’ll have " + money(left) + " left to spend.") : "";
-    var rows = budgetRows(r), btot = S.budgets.reduce(function (t, x) { return t + (x.a || 0); }, 0);
+    var rows = budgetRows(r), btot = S.budgets.reduce(function (t, x) { return t + (x.p === r.p ? (x.a || 0) : 0); }, 0);
     $("budgetNote").textContent = btot > 0 ? "Total " + short(btot) : "";
     fitBudgetCard($("budgets"));
+    var prevP = r.p - 1;
+    if (!S.budgets.some(function (x) { return x.p === r.p; }) && S.budgets.some(function (x) { return x.p === prevP; })) {
+      var cp = el("button", "linkbtn", "Copy " + FULL[((prevP % 12) + 12) % 12] + "’s budgets"); cp.type = "button";
+      cp.addEventListener("click", function () { copyBudgets(prevP, r.p); });
+      $("budgets").appendChild(cp);
+    }
     var rtot = 0;
     S.recurring.forEach(function (x) { if (!x.paused && x.kind !== "inc") rtot += recAmount(x, r.p); });
     $("recNote").textContent = rtot > 0 ? "About " + short(rtot) + " a month" : "";
@@ -1866,7 +1892,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   function drawBudgetDetail(name, openForm) {
     var r = C.rows[S.sel]; if (!r) { closeModal(); return; }
     var bi = -1;
-    S.budgets.forEach(function (x, i) { if (bi < 0 && (x.n || "").trim() === name) bi = i; });
+    S.budgets.forEach(function (x, i) { if (bi < 0 && x.p === r.p && (x.n || "").trim() === name) bi = i; });
     var bud = bi >= 0 ? S.budgets[bi] : null, spent = 0, mine = [];
     S.expenses.forEach(function (x) { if (x.p === r.p && catOf(x) === name) { spent += (x.a || 0); mine.push(x); } });
     var b = $("mBody"); b.innerHTML = "";
@@ -1947,14 +1973,14 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       if (!existing) return;
       var t = nameIn.value.trim();
       if (t && t !== curName) {
-        S.expenses.forEach(function (x) { if (catOf(x) === curName) x.c = t; });
+        S.expenses.forEach(function (x) { if (x.p === existing.p && catOf(x) === curName) x.c = t; });
         curName = t;
       }
       save(); update();
     });
     l1.appendChild(nameIn); b.appendChild(l1);
     if (!existing && !preset) {
-      var used = {}; S.budgets.forEach(function (x) { if (x.a > 0) used[(x.n || "").trim().toLowerCase()] = 1; });
+      var thisP = C.rows[S.sel].p, used = {}; S.budgets.forEach(function (x) { if (x.p === thisP && x.a > 0) used[(x.n || "").trim().toLowerCase()] = 1; });
       var ideas = catChoices().filter(function (c) { return !used[c.toLowerCase()]; });
       if (ideas.length) {
         var sg = el("div", "catchips");
@@ -1981,8 +2007,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         var nm = nameIn.value.trim().slice(0, 30);
         if (!nm) { nameIn.focus(); return; }
         if (!(item.a > 0)) { amtIn.focus(); return; }
-        var dupe = S.budgets.filter(function (x) { return (x.n || "").trim().toLowerCase() === nm.toLowerCase(); })[0];
-        if (dupe) { dupe.a = item.a; nm = (dupe.n || "").trim(); } else S.budgets.push({n: nm, a: item.a});
+        var thisP2 = C.rows[S.sel].p;
+        var dupe = S.budgets.filter(function (x) { return x.p === thisP2 && (x.n || "").trim().toLowerCase() === nm.toLowerCase(); })[0];
+        if (dupe) { dupe.a = item.a; nm = (dupe.n || "").trim(); } else S.budgets.push({n: nm, a: item.a, p: thisP2});
         save(); update();
         if (after) after(nm); else closeModal();
       }));
