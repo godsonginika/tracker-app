@@ -1,0 +1,22 @@
+TRACKER 2.0 — PHASE 4: BUDGETS
+
+Implemented
+- Added a monthly budget summary showing total budgeted, total spent, and remaining/over-budget amount.
+- Budget categories are ordered by relative usage so categories needing attention appear first.
+- Added optional monthly rollover on each category budget.
+- When rollover is enabled, unused money from the immediately preceding month is added to the current month's available budget.
+- Rollover uses the previous month's original category limit minus actual category spending and cannot create negative carryover.
+- Budget detail includes expenses entered through both the legacy expense list and account transactions.
+- Renaming a budget category also updates matching account-ledger expense categories for that month.
+- Existing budget records without a rollover setting continue to behave as non-rollover budgets.
+- Uses #34D399 brand green and white/light mode default.
+
+Data safety and limitations
+- Existing LocalStorage key and stored records are preserved.
+- Rollover is a calculation only; it does not create or alter transactions.
+- Rollover only looks at the immediately preceding month; it does not accumulate unused budget across multiple months.
+- Weekly budgets and automatic notifications/alerts are not included in this phase.
+- Browser-level interaction testing has not been completed.
+
+Validation
+- JavaScript syntax check performed after packaging.

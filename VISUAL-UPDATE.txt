@@ -1,0 +1,10 @@
+TRACKER 2.0 — VISUAL UPDATE (BEFORE PHASE 3)
+
+- Updated the default interface to a clean, minimalist white-first design.
+- Changed the primary brand accent to a restrained emerald green (#16A37B), coordinated with the green used in the app mark.
+- Kept typography dark and high-contrast, with subtle neutral borders and near-white form surfaces.
+- Set light mode as the default regardless of the device's operating-system theme.
+- Kept dark mode available as a user-selectable option.
+- Preserved app data, LocalStorage key, navigation, and Phase 2 account functionality.
+
+This is a visual/theme update only. Phase 3 unified transactions has not started.

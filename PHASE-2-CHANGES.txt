@@ -1,0 +1,18 @@
+TRACKER 2.0 — PHASE 2
+======================
+
+New:
+- Accounts section in navigation.
+- Account creation with name, type, institution and opening balance.
+- Account balance calculation from opening balance and account activity.
+- Account activity records: income, expense and transfers.
+- Transfers affect source and destination balances without counting as income or expense.
+- Account detail view with activity history.
+- Local persistence uses the existing money-planner-v3 key and adds accounts/accountTx fields.
+
+Data safety:
+- Existing salary, expenses, extras, goals, deposits, budgets and places are preserved.
+- Existing historical records are NOT automatically assigned to new accounts.
+- New account balances are calculated only from the opening balance and new account activity.
+- The existing Spending/Transactions model is still separate in this phase; full ledger unification is a later migration.
+- Back up your existing data before testing with important financial records.

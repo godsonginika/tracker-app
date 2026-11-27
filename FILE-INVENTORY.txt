@@ -1,0 +1,28 @@
+TRACKER 2.0.15 — PHASE 14 FILE INVENTORY
+
+React application
+- src/App.tsx — native screen composition and workflows
+- src/main.tsx — React entry point
+- src/shell/Sidebar.tsx and src/shell/AppNotices.tsx — navigation and system notices
+- src/components/SectionIcon.tsx — typed inline navigation icons
+
+Finance logic and persistence
+- src/domain/finance.ts — typed accounting calculations, budget rows, transactions and integrity checks
+- src/domain/models.ts, money.ts, period.ts, insights.ts — domain models and helpers
+- src/repositories/legacyRepository.ts — guarded LocalStorage import, IndexedDB startup and ordered durable writes
+- src/storage/trackerDatabase.ts — Dexie schema v2, ordered domain tables, targeted transactions, revision checks and recovery snapshots
+- src/storage/migrationVault.ts — same-device IndexedDB recovery snapshots
+- src/storage/legacyStorage.ts — LocalStorage boundary used by the recovery vault
+
+Screens and visual system
+- Overview, Transactions, Accounts, Budgets, Goals, Reports, Insights and Settings render from native React in src/App.tsx
+- src/styles/tracker.css — responsive light-first design, dark theme and shared screen styling
+- src/platform/runtimeStatus.ts — local-only diagnostics and warnings
+- src/pwa/pwaRuntime.ts and public/sw.js — install, offline and update behaviour; cache tracker-v16
+- public/manifest.webmanifest and app icons — PWA metadata and assets
+
+Tests and project docs
+- src/domain/finance.test.ts, src/repositories/legacyRepository.test.ts, src/repositories/indexedDbRepository.test.ts, src/App.test.tsx
+- README.md, MIGRATION-STATUS.txt, PHASE-14-CHANGES.txt and PHASE-14-QA-RESULTS.txt
+- package.json and package-lock.json — version 2.0.15 dependencies and scripts
+- Phase 1–11.1 change/QA notes — historical migration record

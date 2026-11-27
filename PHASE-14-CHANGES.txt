@@ -1,0 +1,12 @@
+TRACKER 2.0.15 — PHASE 14 CHANGELOG
+
+- Made state reads transaction-consistent across root metadata and all normalized collections.
+- Normal updates compare against the last committed state and write only changed collections or root preferences; the full-state recovery mirror and revision metadata update atomically.
+- Added monotonically increasing database revisions and expected-revision checks. A stale tab write is rejected instead of overwriting newer committed records.
+- Added cross-tab BroadcastChannel notices. Other open Tracker tabs reload the committed state and show a refresh notice.
+- On a rejected save, the current tab reloads the latest committed data and asks the user to reapply the attempted change.
+- Kept restore snapshots before backup replacement and added coverage that the snapshot survives the subsequent replacement.
+- Added regression tests for stale-writer rejection and table-level targeted writes.
+- Preserved schema upgrades, legacy data, accounting rules, offline/PWA support and the LocalStorage recovery mirror.
+
+Browser acceptance on the user's populated profile is still pending and should be done before relying on multi-tab behavior in daily use.

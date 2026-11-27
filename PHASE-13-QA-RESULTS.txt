@@ -1,0 +1,27 @@
+TRACKER 2.0.14 — PHASE 13 QA RESULTS
+
+Automated verification for this release:
+- npm install: passed (`up to date`). npm noted esbuild's optional postinstall script is blocked by the current install-script policy; the installed toolchain built successfully.
+- npm run typecheck: passed.
+- npm test: passed, 16 tests across accounting, legacy imports, Phase 12/13 migration and React workflows.
+- npm run build: passed with Vite 8.4.0. Production JS bundle is about 392 KB (120 KB gzip).
+- `node --check public/sw.js`: passed.
+- npm audit: could not reach registry.npmjs.org in this run, so current advisory status was unavailable. The preceding Phase 12 audit reported zero production advisories and 3 advisories across the full tree; no dependency versions changed in this phase.
+- Browser acceptance with the user's populated profile: not run. Prior local Vite startup was denied with EACCES on 127.0.0.1:5173.
+
+New database migration assertions cover:
+- Phase 12 single-document upgrade to schema version 2.
+- Ordered storage and reconstruction of financial collections.
+- Unknown root fields and prior historical records retained.
+- Existing IndexedDB remains accessible when its LocalStorage recovery mirror contains malformed text.
+- LocalStorage import and IndexedDB-precedence behavior remain covered by Phase 12 tests.
+
+Manual acceptance after upgrade:
+1. Keep a downloaded Tracker JSON backup and the Phase 12 folder.
+2. Launch this version at the same browser origin and port as the existing app.
+3. Confirm prior transactions, salary history, budgets, goals, accounts and transfers remain visible.
+4. Create/edit a transaction, reload, and check that the entry remains.
+5. Export and restore a backup; run the data integrity review.
+6. Check offline launch and the PWA update prompt.
+
+Limitations: tests use fake-indexeddb, not the user's live browser profile. They do not cover browser quota exhaustion, private-mode restrictions, or service-worker behavior in every target browser. Keep the backup and previous project until the upgrade is manually accepted.

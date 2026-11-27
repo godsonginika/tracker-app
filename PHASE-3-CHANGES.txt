@@ -1,0 +1,23 @@
+TRACKER 2.0 — PHASE 3: UNIFIED TRANSACTIONS
+
+What changed
+- Account activity now appears in the existing monthly Transactions feed alongside legacy expenses, extra income and goal contributions.
+- Account-ledger income is included in monthly income totals.
+- Account-ledger expenses are included in monthly spending, category breakdowns and budget usage.
+- Transfers appear in the transaction feed and account activity history but do not count as income or expenses.
+- Account-ledger expenses can be categorized; the category is used by charts and budgets.
+- Account-ledger transactions can be opened, edited and deleted.
+- Added transaction search across descriptions, categories, account names and transaction types.
+- New transaction dates default to the device’s local calendar date.
+- Editing a transaction updates its amount, description, date, account and (for expenses) category.
+- Account balances continue to derive from opening balances plus account activity.
+- Requested brand green is #34D399; minimalist white/light mode remains the default.
+
+Data safety
+- Existing LocalStorage key and legacy transaction records are preserved.
+- Old transactions are not automatically assigned to accounts.
+- Existing legacy expenses/income remain visible; new account activity is integrated without duplicating old records.
+
+Testing
+- JavaScript syntax check is required before release.
+- Browser-level interaction testing has not been performed in this environment.

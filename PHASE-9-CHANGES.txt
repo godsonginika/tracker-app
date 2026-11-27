@@ -1,0 +1,33 @@
+TRACKER 2.0 — PHASE 9: ADVANCED FINANCIAL INSIGHTS
+
+Built directly on the Phase 8.5 React + TypeScript + Vite package.
+
+New Insights screen
+- Added an Insights destination to desktop and mobile navigation.
+- Compares the selected month with the immediately previous month, including January-to-December year boundaries.
+- Shows month-over-month expense movement, current month goal-contribution savings rate, category budgets over their limit and average monthly spending year-to-date.
+- Shows selected-month income, expenses, goal contributions and available balance after expenses and goal contributions.
+- Shows budget totals using only categories that have a positive budget; spending in unbudgeted categories is disclosed separately and is not mixed into the budget utilisation calculation.
+- Shows category movement against the prior month, including categories that were present last month but have no current-month spending.
+- Shows a year-to-date monthly spending chart and identifies the highest-spending month so far in the selected year.
+- Adds plain-language observations derived from actual recorded entries. No forecast or automated financial advice is presented.
+
+Typed analytics layer
+- Added src/domain/insights.ts with pure, typed comparison, category ranking and period aggregation helpers.
+- Helpers do not mutate the LocalStorage payload and do not create duplicate transactions.
+
+Accounting and privacy
+- Income combines the existing salary/extra-income ledger and account-ledger income.
+- Spending combines legacy expense records and account-ledger expenses.
+- Transfers remain excluded from income and expenses.
+- Account opening balances remain excluded from income.
+- Goal contributions are counted from valid goal deposits; account-to-account transfers are not treated as goal savings.
+- Existing budget rollover calculation is reused.
+- Existing Hide amounts preference applies to insight amounts.
+- Existing LocalStorage key money-planner-v3 is unchanged.
+- No sign-in, backend, cloud sync, bank connection or new third-party dependency added.
+
+Platform
+- Updated application version to 2.0.9.
+- Updated service-worker cache name from tracker-v10 to tracker-v11 so installed clients can receive the new shell.
+- Mobile bottom navigation shortens the visible Transactions label to Spend to accommodate six destinations; the underlying accessible label remains Transactions.

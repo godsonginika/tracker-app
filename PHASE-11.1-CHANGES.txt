@@ -1,0 +1,31 @@
+TRACKER 2.0.11 — PHASE 11.1 CHANGELOG
+
+Scope: native React application shell and shared UI components.
+
+1. Replaced the legacy application wrapper with React-owned shell components:
+   - Sidebar navigation
+   - Main header and brand mark
+   - Month picker controls
+   - Settings, theme and hide-amount icon buttons
+   - Application notice slots
+   - Modal host
+2. Added reusable typed components in src/components:
+   - SectionIcon — consistent inline navigation icon set
+   - IconButton — accessible icon-only button primitive
+3. Added shell components in src/shell:
+   - Sidebar.tsx
+   - AppHeader.tsx
+   - AppNotices.tsx
+   - LegacyWorkspace.tsx
+   - ModalHost.tsx
+4. Extracted the existing screen markup to src/legacy/legacy-workspace.html. It remains a temporary compatibility surface while individual screens are migrated.
+5. Preserved IDs and anchor routes expected by the existing JS controller, including #overview, #spend, #goals, #accounts, #reports and #insights. Existing settings, theme, hide amount, month, modal, PWA, persistence and runtime-notice hooks still target their established elements.
+6. Preserved the Phase 10 ledger and accounting invariants:
+   - Transfer activity is not income or expense.
+   - Opening account balances are not income.
+   - Goal deposits are not counted twice.
+   - Legacy and account-ledger income/expenses remain combined in the monthly ledger.
+   - Historical data is not reassigned or rewritten by the shell migration.
+7. PWA cache changed from tracker-v12 to tracker-v13.
+
+Not included: screen component migration, IndexedDB becoming the active financial database, a server/backend, cloud sync, sign-in or bank connections.

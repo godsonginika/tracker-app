@@ -1,0 +1,27 @@
+TRACKER 2.0 — PHASE 6: TRANSACTION EXPERIENCE & DATA SAFETY
+
+Added and improved:
+- Transaction type filters: All, Expenses, Income, Goals and Transfers.
+- Search text and selected transaction filter persist while navigating/re-rendering the selected month.
+- Search checks descriptions, categories, accounts, transaction types and dates where available.
+- Transaction count reflects the visible filtered results and total month transactions.
+- CSV export for the selected month, respecting the current search and type filters.
+- CSV export includes date, type, description, category, account and amount in NGN.
+- CSV cells neutralize formula-like user-entered text to reduce spreadsheet formula-injection risk.
+- Clear a month now counts and removes account-ledger activity as well as legacy transactions and budgets.
+- The clear-month confirmation explains that account balances may change while accounts themselves remain.
+- Backup validation now checks the account and account-activity collections, alongside the other saved collections.
+- Import backup warning now clearly states that restoring replaces data on this device.
+- Settings reminds users that browser storage is device-local and backups should be exported regularly.
+- PWA service-worker cache version bumped to tracker-v7.
+
+Preserved:
+- LocalStorage key: money-planner-v3.
+- Existing data model and backward-compatible migration path.
+- Account opening balances, account records, budgets, goals, salary history, recurring rules and reports.
+- No bank connection, sign-in, cloud sync or external service added.
+
+Important:
+- CSV export is for the currently selected month and current transaction filters.
+- Clear month deletes income, expenses, goal contributions, account activities (including transfers), budgets and skips for the selected month. It does not delete accounts, goals, places, salary or recurring rules.
+- Browser-level interaction testing has not been completed. Export a backup before trying the updated app with your main data.

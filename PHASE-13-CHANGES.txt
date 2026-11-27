@@ -1,0 +1,11 @@
+TRACKER 2.0.14 — PHASE 13 CHANGELOG
+
+- Upgraded tracker-finance-db to Dexie schema version 2.
+- Split the active ledger into ordered IndexedDB collections for salary history, expenses, extra income, goals, contributions, budgets, recurring rules, skips, savings places, accounts and account activity.
+- Kept preferences and unrecognized non-collection fields in the root record, preserving forward-compatible data.
+- Upgraded Phase 12 full-state records transactionally on app startup. Existing LocalStorage import remains available if no IndexedDB state exists.
+- Read active data from normalized domain tables and write all collections atomically; preserve the prior full-state format as a recoverable mirror.
+- Added migration regression coverage for order, per-table records, unknown-field retention and Phase 12 upgrades.
+- Retained app screens, accounting behavior, backup and restore, LocalStorage recovery mirror, #34D399 branding, themes, responsive layout and PWA/offline support.
+
+No cloud service, account, sign-in, backend or cross-device sync was added. IndexedDB remains local to the browser profile and origin.

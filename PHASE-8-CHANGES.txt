@@ -1,0 +1,36 @@
+TRACKER 2.0 — PHASE 8: MOBILE EXPERIENCE & PWA
+
+Mobile improvements:
+- Unified bottom navigation behavior and active-state styling for the five main sections.
+- Added consistent minimum 44px touch targets for mobile controls.
+- Refined mobile spacing, heading sizes, toolbar controls, cards and chart month tabs.
+- Added extra small-screen tuning for narrow phones, including stat cards and navigation labels.
+- Improved mobile transaction, report-table and account-ledger horizontal scrolling.
+- Mobile forms use 16px text to avoid browser auto-zoom on focus.
+- Modal sheets use safe-area padding, dynamic viewport sizing and contained scrolling.
+- Background page scrolling is locked while a modal is open.
+
+PWA improvements:
+- Manifest startup and theme colors now match the light-mode default.
+- Removed the portrait-only orientation lock so the app can adapt to landscape/tablet use.
+- Added Transactions and Goals manifest shortcuts.
+- Added an install button where the browser supports the install prompt.
+- Added iPhone/iPad Safari Add to Home Screen guidance when native install prompts are unavailable.
+- Added an online/offline status message.
+- Added an update-ready notice and an Update now action.
+- Service worker now has a versioned app shell, navigation fallback, safe cache updates and explicit skip-waiting handling.
+- Cache version bumped to tracker-v9.
+- Browser theme-color metadata follows the app's light/dark selection.
+
+Preserved:
+- LocalStorage key money-planner-v3.
+- All transaction, account, goal, budget, report and audit logic from Phase 7.
+- Device-local storage; no sign-in, bank connection or cloud sync introduced.
+
+Notes:
+- PWA install prompts require a browser/device that supports installation and a secure context (HTTPS or localhost).
+- Offline app-shell fallback becomes available after the service worker has successfully installed and cached the shell.
+- The first visit still requires a connection to load the app and any uncached external fonts.
+
+
+Acceptance test results are documented in PHASE-8-QA-RESULTS.txt.

@@ -1,0 +1,30 @@
+TRACKER 2.0 — PHASE 7 QA RESULTS
+
+Browser acceptance tests were run in Chromium with an isolated sample dataset.
+
+Passed:
+1. Overview and Reports reconcile for the selected month:
+   - Income: ₦850,000 (salary + legacy extra income + account-ledger income)
+   - Expenses: ₦60,000 (legacy expenses + account-ledger expenses)
+   - Goal contributions: ₦25,000
+   - Net available: ₦765,000
+2. Account balance calculation:
+   - Opening balances are included in account balances, not income.
+   - Transfer out from one account and into another is net-zero across the accounts.
+3. Percentage-based recurring expense uses the same monthly income total as Overview/Reports, including account-ledger income.
+4. Read-only data check reports no issues for the valid sample dataset.
+5. Read-only data check flags an invalid calendar date and explains that the activity remains in account balance but is excluded from monthly totals until corrected.
+6. Salary update from the current month preserves the previous month's salary calculation.
+7. Backup import rejects:
+   - Invalid calendar dates
+   - Missing account references
+   - Transfers from an account to itself
+   - Out-of-order salary history
+8. A valid backup using the current data structure remains accepted.
+9. No browser JavaScript errors were observed in the acceptance tests.
+10. JavaScript syntax checks passed for both inline scripts.
+
+Test scope and limits:
+- Tests used synthetic sample records, not the user's private data.
+- The browser acceptance tests used an isolated in-memory storage shim; they do not certify persistence across the user's real browser restarts or devices.
+- Manual review against the user's actual records is still recommended after exporting a backup.

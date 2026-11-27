@@ -1,0 +1,26 @@
+TRACKER 2.0.13 — PHASE 12 QA RESULTS
+
+Automated checks run in this workspace:
+- npm install: passed. Dexie and fake-indexeddb installed. npm reported 3 existing dependency advisories (1 moderate, 2 critical); dependencies were not force-upgraded.
+- npm run typecheck: passed.
+- npm test: passed, 15 tests across finance rules, legacy migration, IndexedDB migration and React workflows.
+- npm run build: passed with Vite 8.4.0. Production JS bundle is about 390 KB (119 KB gzip).
+- `node --check public/sw.js`: passed.
+- `npm audit --omit=dev`: zero production dependency advisories. npm install reported 3 advisories across the full dependency tree (1 moderate, 2 critical); no force upgrade was applied.
+- Browser acceptance with a populated user profile: not run. Vite could not listen on 127.0.0.1:5173 in this workspace (`EACCES`), and automated browser tests do not use the user's real browser profile.
+
+Automated IndexedDB coverage:
+- Imports money-planner-v3 and verifies the written state before opening the app.
+- Retains the original LocalStorage key and preserves unknown saved fields.
+- Treats IndexedDB as canonical after migration even if the mirror becomes stale.
+- Confirms durable saves update the IndexedDB state.
+
+Manual acceptance recommended before relying on this build:
+1. Keep an exported JSON backup from the current working Tracker installation.
+2. Run this build at the same browser origin and port as the existing installation.
+3. Confirm balances, historical transactions, budgets, goals, recurring entries and account transfers.
+4. Create and edit one transaction; reload and confirm it remains.
+5. Export a backup, restore it, confirm restore is correct, then verify the data integrity screen.
+6. Test offline opening and PWA update behavior in the target browser.
+
+Limitations: automated browser tests use fake-indexeddb and do not prove behavior against the user's populated browser profile, quota limits, private browsing restrictions, or every browser's service-worker/IndexedDB implementation. Keep the previous project and a downloaded backup until local acceptance is complete.

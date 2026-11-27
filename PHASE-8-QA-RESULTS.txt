@@ -1,0 +1,29 @@
+TRACKER 2.0 — PHASE 8 QA RESULTS
+
+Browser tests were run in Chromium using an isolated sample state.
+
+Passed:
+1. Responsive layout tested at viewport widths 320, 360, 390, 430, 680, 681, 768, 860, 861 and 1024 pixels.
+2. Document horizontal scroll width matched the viewport at each tested width.
+3. Bottom navigation was docked to the bottom from phone widths through 860px tablet widths; desktop sidebar behavior resumed above 860px.
+4. Main bottom-nav links had 52px height; header toolbar controls were checked at 44 × 44px on a narrow phone viewport.
+5. Mobile input font size was verified at 16px.
+6. Opening a modal locked body background scrolling; closing it restored scrolling.
+7. Reports and Accounts rendered at mobile widths.
+8. A simulated browser installation event received before Settings were opened still made the dynamically rendered Install Tracker control available.
+9. Accepted and dismissed install prompts both consumed the single-use prompt and hid the install control.
+10. iPhone Safari user-agent simulation displayed Add to Home Screen guidance.
+11. Simulated offline/online events updated and cleared the status notice.
+12. Switching to dark theme updated the browser theme-color meta tag to #111A16.
+13. Service-worker behavior tests confirmed:
+    - App shell assets are precached.
+    - New versions wait for the explicit SKIP_WAITING message.
+    - Offline page navigations fall back to cached index.html.
+    - An uncached font failure is handled without taking down the cached app shell.
+14. Both inline JavaScript blocks and the service-worker script passed Node syntax checks.
+15. No browser JavaScript errors were observed in the UI acceptance tests.
+
+Test scope and limits:
+- Browser tests used sample data and simulated browser install/offline events; they do not replace testing the installed PWA on an actual iPhone/Android device.
+- The live service-worker registration/update lifecycle was checked in source and with a service-worker behavior harness; this sandbox did not perform a production HTTPS deployment or verify installation from a public origin.
+- Offline shell use requires one successful online visit for the service worker to install and cache its shell.

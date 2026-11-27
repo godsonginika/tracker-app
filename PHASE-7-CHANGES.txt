@@ -1,0 +1,24 @@
+TRACKER 2.0 — PHASE 7: QUALITY ASSURANCE & ACCOUNTING INTEGRITY
+
+Implemented:
+- Centralized monthly ledger totals so overview, monthly calculations and percentage-based recurring amounts use the same income/expense source logic.
+- Percentage-based recurring amounts now include account-ledger income as well as salary and legacy extra income.
+- Account activity dates are parsed as strict YYYY-MM-DD calendar dates. Invalid dates no longer silently fall into the current month.
+- Added a read-only Data Integrity check in Settings.
+- The data check flags invalid/missing account references, duplicate IDs, invalid account activity dates or amounts, invalid transfers, missing goal references and inconsistent or out-of-order salary history. An invalid-dated account activity still affects its account balance but is excluded from month-based totals until corrected.
+- Backup import validation now checks account types, IDs, opening balances, transaction types, amounts, dates, account references, transfer endpoints, chronological salary history and legacy income/expense/contribution amounts.
+- Account activity creation and editing validate account references and calendar dates before saving.
+- Transfers still move value between two accounts and are excluded from income and spending.
+- Opening balances remain account balance starting points, not income.
+- Goal contributions remain distinct from account-ledger spending and account transfers.
+- PWA service-worker cache version bumped to tracker-v8.
+
+Preserved:
+- LocalStorage key money-planner-v3.
+- Existing data structures and current/previous phase features.
+- Device-local storage, no external services or bank connections.
+
+Testing:
+- Built-in read-only audit and strict backup validation are included.
+- Browser acceptance test coverage and results are recorded in PHASE-7-QA-RESULTS.txt.
+- Always export a backup before restoring data or clearing records.

@@ -1,0 +1,27 @@
+TRACKER 2.0.15 — PHASE 14 QA RESULTS
+
+Verification performed:
+- npm install: passed (`up to date`). npm noted esbuild's optional postinstall script is blocked by the current install-script policy; the toolchain built successfully.
+- npm run typecheck: passed.
+- npm test: passed, 19 tests across accounting, legacy import, database upgrades, concurrency, snapshots and React workflows.
+- npm run build: passed with Vite 8.4.0. Production JS bundle is about 394 KB (120 KB gzip).
+- `node --check public/sw.js`: passed.
+- Browser acceptance against the populated user profile: not performed. The user asked to defer this manual check. The local preview server was previously denied listen access (EACCES on 127.0.0.1:5173).
+- npm audit: could not reach registry.npmjs.org in this run, so current advisory status is unavailable. The Phase 12 audit reported zero production advisories and 3 advisories across the full tree; no dependency versions changed in this phase.
+
+New automated coverage:
+- Root-only updates do not clear or rewrite unrelated expense/budget tables.
+- Expense edits update the expense collection while leaving budgets untouched.
+- A stale writer is rejected when the committed revision advanced in another tab.
+- A pre-restore snapshot remains available after the active state is replaced.
+- State reconstruction remains ordered, and Phase 12 upgrades preserve unknown fields and existing history.
+
+Manual acceptance to perform later:
+1. Make a downloaded JSON backup and keep the previous project version.
+2. Open this release and Phase 13 in two tabs at the same origin.
+3. Change one preference in tab A; confirm tab B refreshes and shows the notice.
+4. Make sequential edits in both tabs; confirm stale changes are rejected and the latest saved ledger remains intact.
+5. Restore a backup, inspect the retained snapshot, reload, and verify the restored records.
+6. Confirm accounting totals and offline/PWA behavior with the user's existing data.
+
+Automated browser tests use fake-indexeddb and do not validate the user's real browser profile, storage quotas, or service-worker behavior. Keep the downloaded backup until the manual check is complete.

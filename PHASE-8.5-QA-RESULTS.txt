@@ -1,0 +1,25 @@
+PHASE 8.5 — QA AND VALIDATION NOTES
+
+Source baseline
+- Built directly from tracker-2.0-phase8-mobile-pwa.zip (Phase 8).
+- Retained the Phase 8 markup, finance feature logic, CSS, icons and manifest.
+- Preserved the LocalStorage key money-planner-v3.
+
+Checks completed in this environment
+- Node syntax check passed for src/legacy/legacy-app.js.
+- Node syntax check passed for src/pwa/legacy-pwa.js.
+- Node syntax check passed for public/sw.js.
+- TypeScript check passed for domain models, period helpers, Naira helpers, LocalStorage adapter and IndexedDB vault using the globally available TypeScript 5.8.3 compiler.
+- Generated archive contents and required entrypoint/config files verified.
+
+Checks not completed
+- npm install and the Vite production build were not run: the package registry was unreachable in this environment (DNS EAI_AGAIN). The declared toolchain versions are React 19.3.1, Vite 8.4.0, @vitejs/plugin-react 6.3.0 and TypeScript 7.0.2.
+- The React-hosted app was not run in a browser after migration, and the IndexedDB vault was not browser-tested here.
+- No claim is made that every screen has been rewritten as React components. The Phase 8 UI and behaviour remain in a compatibility module by design for this bridge release.
+
+Recommended first run on the user's computer
+1. Extract the ZIP.
+2. Open PowerShell in the extracted project folder.
+3. Run npm install.
+4. Run npm run typecheck, then npm run dev.
+5. Confirm existing records are present before making any changes. Export a Settings backup first as an extra precaution.

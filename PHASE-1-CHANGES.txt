@@ -1,0 +1,19 @@
+TRACKER 2.0 — PHASE 1
+======================
+
+This is a first visual and terminology pass built on the supplied application.
+
+Changes:
+- Refined the visual system with a restrained forest-green fintech palette.
+- Updated desktop sidebar, navigation, cards, spacing, borders and typography.
+- Preserved the existing HTML/CSS/vanilla-JavaScript architecture and local data key.
+- Renamed the Spending navigation destination to Transactions without changing its route.
+- Renamed the overview's Recent spending label to Recent transactions.
+- Updated the overview summary to show Total income, Total expenses, Available balance,
+  and Saved towards goals.
+- Preserved the existing theme, month selection, local storage and app interactions.
+
+Important:
+- This phase does not yet add account ledgers, transfer transactions, reports, or IndexedDB.
+- Keep a backup of your existing LocalStorage data before replacing the old app.
+- Open index.html through a local web server for full PWA/service-worker behaviour.

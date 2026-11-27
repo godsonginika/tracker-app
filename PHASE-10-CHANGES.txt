@@ -1,0 +1,34 @@
+TRACKER 2.0 — PHASE 10: PRODUCTION READINESS & FINAL POLISH
+
+Built directly on Phase 9 (React + TypeScript + Vite project, existing financial ledger and Insights screen).
+
+Data durability and recovery
+- Existing money-planner-v3 remains the active source of truth. No live database cutover was attempted in this phase.
+- If saved LocalStorage data is malformed or cannot be recognised, Tracker now preserves the original raw payload and blocks automatic writes to the existing key. This prevents the previous blank-state path from overwriting unreadable saved data.
+- The recovery banner allows the original raw payload to be downloaded for manual recovery.
+- Failed LocalStorage writes now produce a visible warning explaining that recent changes may exist only in the current tab, with a direct Export backup action.
+- Before a valid backup import replaces current records, Tracker stores the previous raw money-planner-v3 payload under tracker-pre-restore-backup in the same browser. If that safety copy cannot be written, the import is cancelled.
+- The previous pre-restore copy is one local snapshot, not cloud backup. A future successful restore replaces that one retained snapshot.
+- The explicit Erase everything action also removes the pre-restore copy and all IndexedDB migration-vault snapshots; automatic snapshotting is paused during the erase to avoid re-creating an old-data snapshot.
+- The existing account, transfer, budget, goal and historical-month accounting logic is unchanged.
+
+Accessibility and interaction polish
+- Added a Skip to main content link and labelled main landmark.
+- Page-route changes focus the page title for improved screen-reader orientation.
+- Dialogs now receive focus on open when a form has not already chosen its own first field.
+- Dialog focus trapping includes textareas and links, excludes hidden/disabled controls, and restores focus to the invoking control on close.
+- Existing custom role=button cards now support Enter and Space activation when focused.
+- Strengthened visible focus styles and applied a comprehensive reduced-motion override.
+- Added polite local-vault status and assertive storage/runtime error regions.
+
+Runtime and PWA
+- Unexpected window errors and rejected promises surface a local-only warning with a user-controlled reload action.
+- Failure to write the extra IndexedDB safety snapshot now produces a non-blocking notice; the notice explains that the primary LocalStorage ledger remains separate.
+- Service-worker cache version bumped to tracker-v12 to ensure installed clients can receive the new shell.
+- Application package version set to 2.0.10.
+- No analytics, telemetry, login, bank link, backend or cloud storage was introduced.
+
+Architecture boundary
+- The React/Vite/TypeScript host remains in place.
+- Existing screens and financial workflows are still served through the isolated legacy compatibility module. This phase improves reliability and accessibility; it does not claim that every screen has been rewritten as native React components.
+- LocalStorage remains the active store. The IndexedDB migration vault continues to keep up to five local snapshots when supported; it is not the live ledger and not an off-device backup.

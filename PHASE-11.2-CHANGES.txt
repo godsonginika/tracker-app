@@ -1,0 +1,14 @@
+TRACKER 2.0.12 — PHASE 11.2 CHANGELOG
+
+Native React screens
+- Replaced the active legacy workspace with React-owned Overview, Transactions, Accounts, Budgets, Goals, Reports, Insights and Settings screens.
+- Added typed LocalStorage/domain calculations while retaining money-planner-v3 as the source of truth and preserving unknown saved fields.
+- Added transaction creation, editing, deletion and CSV export; recurring rule add/edit/delete, pause and month application; budget rollover; goal contribution, place management and historical progress; account activity, transfers and account metadata editing; reports; insights; first-use setup; backup/restore; integrity checks; month clear and full data erase.
+- Preserved transfer/opening balance accounting treatment, goal contribution treatment, responsive styling, #34D399 brand color, light/dark appearance, service worker/offline support and IndexedDB recovery vault.
+- Added Vitest finance regression and React screen-workflow tests.
+
+Migration boundary
+- The old controller and markup are no longer imported or started by the app.
+- Known older data shapes are converted by the typed repository after saving a raw pre-migration copy under a separate LocalStorage key.
+- The original LocalStorage key stays in use; IndexedDB remains a recovery vault rather than the active store.
+- The old DOM controller, workspace and React compatibility host have been removed. Browser visual acceptance remains outstanding.

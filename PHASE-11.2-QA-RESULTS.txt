@@ -1,0 +1,20 @@
+TRACKER 2.0.12 — PHASE 11.2 QA RESULTS
+
+Passed
+- npm install completed successfully on Node v24.21.0 / npm 12.2.3.
+- npm run typecheck passed after the final implementation changes.
+- npm test passed: 13 tests (4 finance-domain regressions, 2 repository migration tests, 7 React workflow tests).
+- npm run build passed and produced a Vite production build.
+- Domain/repository tests cover historical salary, combined legacy/account ledger totals, exclusion of opening balances and transfers from income/expenses, goal balance, rollover budgets, backup shape validation, read-only integrity checks, older Phase 10 record conversion and pre-migration backup creation.
+- React workflow tests cover expense entry, account transfers, first-use setup, account metadata editing, goal place assignment, history chart rendering and recurring rule add/edit/application without rewriting saved copies.
+- The DOM screen controller, extracted screen HTML and LegacyWorkspace host were removed; no migration-time compatibility view is mounted.
+
+Not verified
+- Browser acceptance against the user's populated LocalStorage and IndexedDB recovery vault.
+- Responsive visual inspection and install/offline/service-worker interaction in a browser.
+- npm audit reports 3 dependency advisories (1 moderate, 2 critical); dependencies were not force-upgraded because that could introduce breaking versions.
+
+Environment limitation
+- Starting Vite on 127.0.0.1:5173 failed with Windows EACCES (listen permission denied), so a local browser acceptance session could not be run here. The requested typecheck, unit/workflow tests and production build were run independently and passed.
+
+No claim is made that browser acceptance or visual parity passed.

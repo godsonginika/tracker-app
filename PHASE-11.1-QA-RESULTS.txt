@@ -1,0 +1,31 @@
+TRACKER 2.0.11 — PHASE 11.1 QA RESULTS
+
+Static package checks performed:
+- Transpiled all 16 non-declaration TypeScript/TSX source files with the installed TypeScript compiler API; syntax diagnostics passed.
+- `node --check` passed for the legacy controller, PWA adapter and service worker.
+- Confirmed the Phase 10 project is the source baseline.
+- Confirmed all six view containers remain in the compatibility workspace.
+- Confirmed all navigation data-view values and hash targets are preserved.
+- Confirmed IDs used by legacy event wiring remain present in the React shell and workspace: tracker-main, viewTitle, brandMark, prev, next, monthBtn, monthLabel, monthPop, settingsBtn, theme, eye, pwaStatus, persistenceNotice, vaultNotice, runtimeNotice, modal, mback, mcard and mBody.
+- Confirmed the Phase 10 skip-to-content link remains available in the React shell.
+- Matched all 84 literal ID lookups in the existing legacy controller to static shell/workspace IDs; no unmatched lookups.
+- Confirmed there are no duplicate static IDs across the extracted views and React shell.
+- Confirmed the existing finance controller and storage/vault modules are unchanged from Phase 10.
+- Confirmed PWA cache version is tracker-v13.
+- Confirmed all expected React shell and compatibility files are included in the project.
+
+Not performed in this build environment:
+- npm dependency installation (the npm install attempt timed out in this build environment).
+- Complete TypeScript/Vite production build.
+- Interactive browser test against the user's existing local financial data.
+
+Required on the user's computer:
+1. npm install
+2. npm run typecheck
+3. npm run build
+4. npm run dev -- --port 5173 --strictPort (or use the same port as the current working app).
+5. Verify Overview, Transactions, Goals, Accounts, Reports and Insights load with existing data.
+6. Verify month picker, previous/next month, settings, theme, hide amounts, every modal, hash navigation, PWA install/update/offline notices and backup/restore.
+7. Confirm transfers, opening balances and goal contributions still reconcile correctly.
+
+Status: package and structural assertions passed. Full build/browser acceptance remains pending on the user's machine.

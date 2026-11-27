@@ -1,0 +1,39 @@
+PHASE 10 — QA AND VALIDATION NOTES
+
+Source baseline
+- Built from Tracker Phase 9 advanced-insights ZIP.
+- Preserves the money-planner-v3 key, account and transaction ledgers, budgets, goals, reports, Insights and local-first PWA behaviour.
+
+Checks completed in this environment
+- Node syntax check passed for src/legacy/legacy-app.js.
+- Node syntax check passed for public/sw.js.
+- Strict TypeScript check passed for src/platform/runtimeStatus.ts using the available TypeScript compiler.
+- Pure Insights TypeScript module compiled successfully to browser-compatible ES module JavaScript.
+- HTML parser check passed: 96 IDs found, no duplicate IDs, one main landmark, one navigation landmark and one labelled modal dialog.
+- Required recovery, warning, skip-link, main-landmark and dialog hooks are present in the shell.
+- Service worker cache name confirmed as tracker-v12; app package version confirmed as 2.0.10.
+- ZIP integrity check is run when the final archive is packaged.
+
+Checks not completed
+- npm install did not complete because package registry access timed out in this environment.
+- Full npm run typecheck and npm run build therefore could not be run here.
+- A headless Chromium integrated browser smoke test was attempted, but the container browser policy blocked both localhost and file URL navigation (ERR_BLOCKED_BY_ADMINISTRATOR). No integrated browser pass is claimed.
+- No physical iPhone/Android installation or production HTTPS deployment test was performed.
+
+Recommended verification on the user's computer
+1. Keep the working Phase 9 folder as a fallback and export a Tracker backup from Settings before switching.
+2. Extract Phase 10 into a new folder.
+3. Run npm install, npm run typecheck, npm run build, then npm run dev.
+4. Open Tracker at the same origin/port as the previous installation to retain access to that origin's LocalStorage.
+5. Confirm the existing Overview, Accounts, Transactions, Budgets, Goals, Reports and Insights records appear.
+6. Open Settings and run the read-only Data check.
+7. Test dialog keyboard navigation: open Settings, Tab through controls, Shift+Tab backwards, and close with Escape.
+8. Verify that a normal backup import creates tracker-pre-restore-backup before replacing money-planner-v3.
+9. Test offline/online behaviour and the in-app update notice after serving over HTTPS.
+10. Verify the explicit Erase everything action removes money-planner-v3 records, tracker-pre-restore-backup and IndexedDB migration-vault snapshots. Use only a disposable test profile for this destructive test.
+11. Do not clear browser data as part of ordinary verification; it may contain the active financial ledger and local recovery copies.
+
+Important recovery notes
+- tracker-pre-restore-backup is stored only in the same browser's LocalStorage. It can be removed by clearing site data and should not be treated as the user's downloaded backup.
+- A malformed existing money-planner-v3 value is left untouched and blocks routine writes. Download the original raw data from the warning and use a known-good Tracker backup to restore if available.
+- A clean data audit is not a guarantee that every record is correct; compare important balances against your own statements.

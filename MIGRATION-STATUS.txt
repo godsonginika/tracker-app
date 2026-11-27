@@ -1,0 +1,19 @@
+TRACKER — PHASE 14 ARCHITECTURE AND MIGRATION STATUS
+
+Current architecture
+- React owns the screen shell and active UI for Overview, Transactions, Accounts, Budgets, Goals, Reports, Insights and Settings.
+- Finance calculations and validation are in typed functions under src/domain/finance.ts.
+- Dexie IndexedDB tracker-finance-db schema version 2 stores active records in ordered domain tables. Updates touch only changed tables, use revision-based stale-write checks, and notify other open tabs. The LocalStorage key remains a recovery and compatibility mirror.
+- Phase 12 single-document installs upgrade to the normalized tables on startup. PWA service-worker cache is tracker-v17. No backend, sign-in, bank connection or cloud sync is introduced.
+
+Accounting invariants implemented
+- Transfers and opening balances are excluded from income/expense totals.
+- Goal contributions are reported once and are not income.
+- Legacy and account-ledger income/expenses are combined for monthly totals.
+- Historical salary entries and unknown stored fields are preserved.
+- Existing recurring copies remain historical records; current rule application does not rewrite them.
+
+Migration status
+- The old DOM controller, compatibility HTML and React host have been removed. Older stored shapes are normalized by the typed repository before use, with a local pre-migration copy retained.
+- Phase 14 typecheck, all 19 automated tests, production build and service-worker syntax check passed. Browser acceptance is deferred at the user's request.
+- Native controls include goal places and historical progress, first-use setup, recurring-rule edit/delete and account metadata editing. Visual inspection and acceptance against populated user data remain outstanding. See README.md and PHASE-14-QA-RESULTS.txt.

@@ -1,0 +1,21 @@
+TRACKER 2.0 — PHASE 5: REPORTS
+
+Added:
+- Dedicated Reports navigation item and page.
+- Annual income, expense, goal-contribution and savings-rate summary.
+- Monthly income-versus-expenses chart for the selected year.
+- Selected-month spending by category, including legacy and account-ledger expenses.
+- Savings overview: goal contributions, savings rate, income after expenses and net available after goals.
+- Monthly breakdown table with annual totals.
+- Reports refresh automatically when the selected month/year or underlying data changes.
+- Amounts respect the existing hide-amounts preference.
+- Transfers and opening account balances are excluded from income and expenses.
+- Retained LocalStorage key money-planner-v3 and all existing Phase 4 data structures.
+- Light-mode green accents use the requested #34D399.
+
+Notes:
+- Annual income is computed from recorded salary history plus extra income and account-ledger income.
+- Annual expenses include legacy expenses and account-ledger expenses.
+- Goal contributions are deposits into goals; transfers between accounts are not counted as spending or income.
+- No separate reporting ledger or external services were introduced.
+- Browser-level interaction testing has not been completed; test with a backup of your data first.

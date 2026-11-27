@@ -1,0 +1,33 @@
+PHASE 9 — QA AND VALIDATION NOTES
+
+Source baseline
+- Built from tracker-2.0-phase8.5-react-typescript-vite.zip.
+- Preserved money-planner-v3 and the Phase 8.5 React/Vite entrypoint, LocalStorage compatibility layer, PWA and IndexedDB snapshot vault.
+
+Checks completed in this environment
+- Node syntax check passed for src/legacy/legacy-app.js.
+- Node syntax check passed for public/sw.js.
+- Standalone strict TypeScript check passed for src/domain/insights.ts.
+- Compiled analytics module to CommonJS and ran 13 synthetic assertions covering month-to-month percentage change, zero baselines, year-to-date aggregation, net available, savings rate, average spending, highest-spending month and category comparison.
+- Static HTML parser check passed; all required Insights navigation, view and render target IDs are present.
+- Service-worker version is tracker-v11.
+
+Not run in this environment
+- Full npm run typecheck and npm run build were not run because this extracted build environment has no project node_modules installed and registry access is not available here.
+- End-to-end browser testing of the integrated Insights screen was not run in this environment. The user's local Vite setup should be used for the final UI smoke test.
+
+Recommended local verification
+1. Extract this Phase 9 ZIP into a new folder, keeping the previous Phase 8.5 folder as a fallback.
+2. Run npm install if node_modules is not present.
+3. Run npm run typecheck, npm run build, then npm run dev.
+4. Open Insights and move between months, especially January and December, to verify prior-month comparison.
+5. Add an expense to an existing category and confirm the category/budget figures update.
+6. Add an income or expense through an account and confirm it contributes to Insights.
+7. Record an account transfer and confirm it does not change income or spending.
+8. Turn on Hide amounts and confirm displayed monetary values are masked.
+9. Check a month with no data and confirm empty states are readable.
+
+Synthetic arithmetic used for helper validation
+- Example year-to-date data: income 930,000; expenses 300,000; goal deposits 75,000; net after expenses and goals 555,000; average monthly spending 100,000; highest monthly spending 120,000.
+- Example month comparison: expenses decrease from 100,000 to 80,000, yielding a 20% decrease.
+- These are test fixtures only, not the user's actual finances.

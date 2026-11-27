@@ -1,0 +1,12 @@
+TRACKER 2.0.13 — PHASE 12 CHANGELOG
+
+- Added a Dexie IndexedDB database named tracker-finance-db, schema version 1, for the active Tracker state.
+- Added a safe first-run importer from money-planner-v3. Existing Phase 10 shape migrations run first; unknown fields are retained.
+- The import writes and reads back the IndexedDB record before declaring the migration successful. The source LocalStorage key is retained and kept as a compatibility mirror.
+- Unreadable saved data, IndexedDB errors, or failed verification pause editing and leave the source data intact.
+- Serialized IndexedDB writes so rapid UI edits cannot commit out of order.
+- Added IndexedDB snapshots before backup restore. Erase everything now clears the active database along with existing local recovery data.
+- Kept the #34D399 accent, light-first/dark themes, responsive design, PWA and offline shell, financial rules, JSON backups and existing screens.
+- Added migration tests that cover source preservation, unknown-field retention, IndexedDB precedence and durable writes.
+
+No cloud service, account, sign-in, backend or cross-device sync was added. IndexedDB is tied to the browser profile and origin. Keep using downloaded JSON backups for portable copies.
