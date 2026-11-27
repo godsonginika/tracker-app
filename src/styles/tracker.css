@@ -1827,3 +1827,85 @@ h1, h2, h3, .topbar h1, .cardhead h2 { font-family: var(--font-heading); }
 @media (max-width: 680px) {
   .tbtitle h1 { font-size: clamp(16px, 5.4vw, 22px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; word-break: normal; }
 }
+
+/* Phones: dark-mode button sits beside the month button; the month button opens only the calendar; the eye lives on the income card. */
+.mobile-theme, .stat-eye { display: none; }
+@media (max-width: 680px) {
+  .topbar { position: relative; }
+  .tbtitle .tools-toggle { order: 2; margin-left: auto; }
+  .tbtitle .mobile-theme { display: inline-grid; order: 3; margin-left: 0; width: 38px; height: 38px; border-radius: 999px; }
+  .tools { display: block !important; position: static; height: 0; min-height: 0; padding: 0; margin: 0; overflow: visible; }
+  .tools > .iconbtn, .monthpick { display: none !important; }
+  .month-control { position: static; }
+  .month-menu { position: absolute; left: 0; right: 0; top: calc(100% + 6px); width: auto; max-width: none; z-index: 60; }
+  .stat-eye { display: inline-grid; position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 999px; }
+  .stat { position: relative; }
+}
+
+/* Phones: tidy the income card that holds the eye button (label and eye share the top row, amount below). */
+@media (max-width: 680px) {
+  .stat:has(.stat-eye) { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding-right: 52px; }
+  .stat:has(.stat-eye) .l { max-width: 100%; }
+  .stat:has(.stat-eye) .v { max-width: 100%; margin-top: 8px; text-align: left; white-space: nowrap; }
+  .stat .stat-eye { top: 10px; right: 10px; width: 32px; height: 32px; border: 0; background: color-mix(in srgb, var(--c-save) 10%, transparent); color: var(--muted); box-shadow: none; }
+  .stat .stat-eye:hover, .stat .stat-eye[aria-pressed="true"] { color: var(--c-save); background: color-mix(in srgb, var(--c-save) 16%, transparent); }
+  .stat .stat-eye svg { width: 17px; height: 17px; }
+}
+
+@media (max-width: 680px) {
+  .tbtitle h1 { order: 4; }
+  .stats > .stat { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; }
+  .stats > .stat .l, .stats > .stat .v { max-width: 100%; text-align: left; }
+  .stats > .stat .v { margin-top: 8px; white-space: nowrap; }
+  .stats > .stat:has(.stat-eye) { padding-right: 52px; }
+}
+
+/* ===== Unified header controls (all screen sizes): month button opens only the calendar, theme icon beside it, eye on the income card ===== */
+.topbar { position: relative; }
+.tools { display: block !important; position: static; width: 0; height: 0; min-height: 0; padding: 0; margin: 0; overflow: visible; flex: none; }
+.tools > .iconbtn, .monthpick { display: none !important; }
+.month-control { position: static; }
+.tools-toggle { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--edge); border-radius: 999px; background: var(--field); color: var(--ink); font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
+.tools-toggle svg { width: 18px; height: 18px; }
+.tools-toggle[aria-expanded="true"] { border-color: var(--c-save); color: var(--c-save); }
+.mobile-theme { display: inline-grid; flex: none; width: 40px; height: 40px; border-radius: 999px; }
+.tbtitle { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.tbtitle h1 { order: 1; flex: 1 1 auto; min-width: 0; }
+.tbtitle .tools-toggle { order: 2; margin-left: auto; }
+.tbtitle .mobile-theme { order: 3; margin-left: 0; }
+.month-menu { position: absolute; top: calc(100% + 6px); right: 0; left: auto; width: min(340px, 100%); max-width: none; z-index: 60; }
+.stat-eye { display: inline-grid; position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--c-save) 10%, transparent); color: var(--muted); box-shadow: none; }
+.stat-eye:hover, .stat-eye[aria-pressed="true"] { color: var(--c-save); background: color-mix(in srgb, var(--c-save) 16%, transparent); }
+.stat-eye svg { width: 18px; height: 18px; }
+/* The sidebar brand is shown on desktop; the header logo only appears when the sidebar is hidden. */
+.mobile-logo { display: none; }
+@media (max-width: 860px) { .mobile-logo { display: block; order: 0; flex: none; width: 34px; height: 34px; border-radius: 10px; } }
+@media (max-width: 680px) {
+  .tbtitle { flex-wrap: wrap; gap: 10px; width: 100%; }
+  .tbtitle .mobile-logo { order: 1; }
+  .tbtitle .tools-toggle { order: 2; }
+  .tbtitle .mobile-theme { order: 3; width: 38px; height: 38px; }
+  .tbtitle h1 { order: 4; flex: 1 1 100%; width: 100%; }
+  .month-menu { left: 0; right: 0; width: auto; }
+}
+
+/* ===== Summary cards: even padding, consistent label/value spacing ===== */
+.stats > .stat, .report-stats > .stat { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; min-height: 132px; padding: 24px 26px; text-align: left; }
+.stats > .stat .l, .report-stats > .stat .l { margin: 0; font-size: 13px; line-height: 1.2; max-width: 100%; }
+.stats > .stat .v, .report-stats > .stat .v { margin: 0; max-width: 100%; line-height: 1.1; white-space: nowrap; text-align: left; }
+.stats > .stat:has(.stat-eye) .l, .report-stats > .stat:has(.stat-eye) .l { max-width: calc(100% - 44px); }
+@media (max-width: 680px) {
+  .stats > .stat, .report-stats > .stat { min-height: 104px; padding: 18px 18px; gap: 8px; }
+  .stat-eye { top: 10px; right: 10px; width: 32px; height: 32px; }
+}
+@media (max-width: 520px) { .stats > .stat, .report-stats > .stat { min-height: 92px; padding: 16px; gap: 6px; } }
+.topbar { width: 100%; }
+.tbtitle { flex: 1 1 100%; width: 100%; }
+.month-menu { transform: none; }
+
+/* Summary cards: the amount stays put; the label sits a little higher above it. */
+.stats > .stat, .report-stats > .stat { justify-content: flex-end; padding-bottom: 40px; gap: 20px; }
+.stats > .stat .l, .report-stats > .stat .l { white-space: nowrap; }
+.stats > .stat:has(.stat-eye) .l, .report-stats > .stat:has(.stat-eye) .l { max-width: 100%; }
+@media (max-width: 680px) { .stats > .stat, .report-stats > .stat { padding-bottom: 24px; gap: 12px; } }
+@media (max-width: 520px) { .stats > .stat, .report-stats > .stat { padding-bottom: 24px; gap: 12px; } }
