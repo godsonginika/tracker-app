@@ -2093,8 +2093,14 @@ button, input, select, textarea, label.btn { font-family: inherit; font-size: in
 .react-modal .mback { animation: fx-fadeonly .24s ease both; }
 @keyframes fx-fadeonly { from { opacity: 0; } to { opacity: 1; } }
 .transaction-item-details, .repeat-item-details { animation: fx-fade .22s ease both; }
+/* Reduced-motion devices: keep gentle fades, drop movement (so transitions never silently disappear) */
+@keyframes fx-fade-soft { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  :root *, :root *::before, :root *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; transform: none !important; }
+  :root .btn:hover, :root .catchip:hover, :root .tools-toggle:hover, :root .iconbtn:hover, :root .budget-react-row:hover, :root .category-chips button:hover,
+  :root .btn:active, :root .catchip:active, :root .tools-toggle:active, :root .iconbtn:active, :root .menu a:active, :root .mobile-primary-link:active, :root .mobile-more:active,
+  :root .transaction-item-trigger:active, :root .repeat-item-trigger:active, :root .budget-react-row:active, :root .category-chips button:active { transform: none; }
+  .native-view, .transaction-item-details, .repeat-item-details { animation: fx-fade-soft .3s ease both; }
+  .month-menu, .desktop-more-panel, .mobile-more-panel, .recurring-kind-options, .react-modal .mcard { animation: fx-fade-soft .2s ease both; }
 }
 :root .native-view h2, :root .account-intro h2 { font-family: var(--font-heading); font-size: var(--fs-lg); font-weight: 750; letter-spacing: 0; line-height: 1.25; }
 :root .goal-progress-ring span { font-size: var(--fs-lg); font-weight: 750; }
