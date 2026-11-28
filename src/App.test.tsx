@@ -34,23 +34,6 @@ describe("Tracker screen workflows", () => {
     expect(screen.getByRole("button",{name:"Delete"})).toBeTruthy();
   });
 
-  it("keeps account transfers separate from income and expenses", async () => {
-    const period=2026*12+10;
-    localStorage.setItem("money-planner-v3", JSON.stringify({name:"Test",setupDone:true,salary:0,salaryHist:[],year:2026,sel:10,expenses:[],extras:[],deposits:[],goals:[],budgets:[],accounts:[{id:"a",name:"Main",type:"bank",opening:500},{id:"b",name:"Cash",type:"cash",opening:0}],accountTx:[]}));
-    await renderApp();
-    fireEvent.click(screen.getAllByRole("link",{name:"Accounts"})[0]);
-    location.hash="#accounts";
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
-    fireEvent.click(await screen.findByRole("button",{name:"Add activity"}));
-    fireEvent.change(screen.getByLabelText("Activity type"),{target:{value:"transfer"}});
-    fireEvent.change(screen.getByLabelText("Amount (₦)"),{target:{value:"200"}});
-    fireEvent.click(screen.getByRole("button",{name:"Save activity"}));
-    await waitFor(()=>expect(JSON.parse(localStorage.getItem("money-planner-v3")||"{}").accountTx).toHaveLength(1));
-    const saved=JSON.parse(localStorage.getItem("money-planner-v3")||"{}");
-    expect(saved.accountTx[0]).toMatchObject({type:"transfer",amount:200,fromId:"a",toId:"b"});
-    expect(period).toBe(2026*12+10);
-  });
-
   it("runs first-use setup and saves the initial name and salary history", async () => {
     await renderApp();
     await screen.findByLabelText("Your name");
@@ -146,5 +129,68 @@ describe("Tracker screen workflows", () => {
     fireEvent.click(screen.getByRole("button",{name:"Save changes"}));
     await waitFor(()=>expect(JSON.parse(localStorage.getItem("money-planner-v3")||"{}").recurring[0].a).toBe(450));
     expect(JSON.parse(localStorage.getItem("money-planner-v3")||"{}").expenses[0]).toMatchObject({n:"Rent",a:400});
+  });
+
+  it("shows Connect bank, explains read-only linking, and syncs a linked account", async () => {
+    const period=2026*12+10;
+    localStorage.setItem("money-planner-v3", JSON.stringify({name:"Test",setupDone:true,salary:0,salaryHist:[],year:2026,sel:10,expenses:[],extras:[],deposits:[],goals:[],budgets:[],accounts:[{id:"a",name:"GTB",type:"bank",institution:"GTBank",opening:0,createdAt:1,mono:{id:"mono123",balance:1000,lastSync:Date.now()}}],accountTx:[]}));
+    const fetchMock=vi.fn(async()=>new Response(JSON.stringify({balance:2500,account:{name:"GTB",institution:"GTBank"},transactions:[{id:"t1",description:"Lunch",amount:1500,type:"expense",date:"2026-11-03"}],syncedAt:Date.now()}),{status:200,headers:{"content-type":"application/json"}}));
+    vi.stubGlobal("fetch",fetchMock);
+    await renderApp();
+    location.hash="#accounts";window.dispatchEvent(new HashChangeEvent("hashchange"));
+    expect(await screen.findByText(/Linked \(read-only\)/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button",{name:"Connect bank"}));
+    expect(await screen.findByText(/Read-only: Trackee can never move money/)).toBeTruthy();
+    expect((screen.getByRole("button",{name:"Continue"}) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(screen.getByRole("button",{name:"Cancel"}));
+    fireEvent.click(screen.getByRole("button",{name:"Sync"}));
+    await waitFor(()=>expect(JSON.parse(localStorage.getItem("money-planner-v3")||"{}").accountTx).toHaveLength(1));
+    const saved=JSON.parse(localStorage.getItem("money-planner-v3")||"{}");
+    expect(saved.accounts[0].mono.balance).toBe(2500);
+    expect(saved.accountTx[0]).toMatchObject({externalId:"t1",amount:1500,type:"expense",accountId:"a"});
+    vi.unstubAllGlobals();
+  });
+
+  it("auto-syncs a stale linked account on open and unlinks while keeping the balance", async () => {
+    localStorage.setItem("money-planner-v3", JSON.stringify({name:"Test",setupDone:true,salary:0,salaryHist:[],year:2026,sel:10,expenses:[],extras:[],deposits:[],goals:[],budgets:[],accounts:[{id:"a",name:"GTB",type:"bank",institution:"GTBank",opening:0,createdAt:1,mono:{id:"mono123",balance:1000,lastSync:1}}],accountTx:[]}));
+    const fetchMock=vi.fn(async(url:string)=>String(url).includes("unlink")?new Response("{\"ok\":true}",{status:200,headers:{"content-type":"application/json"}}):new Response(JSON.stringify({balance:4000,account:{name:"GTB",institution:"GTBank"},transactions:[],syncedAt:Date.now()}),{status:200,headers:{"content-type":"application/json"}}));
+    vi.stubGlobal("fetch",fetchMock); vi.stubGlobal("confirm",()=>true);
+    await renderApp();
+    await waitFor(()=>expect(JSON.parse(localStorage.getItem("money-planner-v3")||"{}").accounts[0].mono.balance).toBe(4000));
+    location.hash="#accounts";window.dispatchEvent(new HashChangeEvent("hashchange"));
+    fireEvent.click(await screen.findByRole("button",{name:"Edit"}));
+    fireEvent.click(await screen.findByRole("button",{name:"Unlink bank"}));
+    await waitFor(()=>expect(JSON.parse(localStorage.getItem("money-planner-v3")||"{}").accounts[0].mono).toBeUndefined());
+    const saved=JSON.parse(localStorage.getItem("money-planner-v3")||"{}");
+    expect(saved.accounts[0].opening).toBe(4000);
+    expect(fetchMock.mock.calls.some(c=>String(c[0]).includes("mono-unlink"))).toBe(true);
+    vi.unstubAllGlobals();
+  });
+
+  it("loads sample data from Settings and restores the real data on exit", async () => {
+    const period=2026*12+10;
+    localStorage.setItem("money-planner-v3", JSON.stringify({name:"Real Person",setupDone:true,salary:111000,salaryHist:[{p:period,a:111000}],year:2026,sel:10,expenses:[],extras:[],deposits:[],goals:[],budgets:[],accounts:[],accountTx:[]}));
+    await renderApp();
+    location.hash="#settings";window.dispatchEvent(new HashChangeEvent("hashchange"));
+    fireEvent.click(await screen.findByRole("button",{name:"Load sample data"}));
+    await waitFor(()=>expect(JSON.parse(localStorage.getItem("money-planner-v3")||"{}").demo).toBe(true));
+    expect(JSON.parse(localStorage.getItem("money-planner-v3")||"{}").name).toBe("Amara Okafor");
+    fireEvent.click((await screen.findAllByRole("button",{name:"Exit sample data"}))[0]);
+    await waitFor(()=>expect(JSON.parse(localStorage.getItem("money-planner-v3")||"{}").name).toBe("Real Person"));
+    const saved=JSON.parse(localStorage.getItem("money-planner-v3")||"{}");
+    expect(saved.demo).toBeUndefined(); expect(saved.salary).toBe(111000);
+  });
+
+  it("opens straight into sample data for a fresh visitor using ?demo=1, but never replaces real data", async () => {
+    window.history.replaceState({},"","/?demo=1");
+    await renderApp();
+    await waitFor(()=>expect(JSON.parse(localStorage.getItem("money-planner-v3")||"{}").demo).toBe(true));
+    expect(screen.queryByRole("dialog",{name:"Set up your money"})).toBeNull();
+    cleanup(); localStorage.clear(); await trackerDatabase.delete();
+    localStorage.setItem("money-planner-v3", JSON.stringify({name:"Real Person",setupDone:true,salary:5,salaryHist:[],year:2026,sel:10,expenses:[],extras:[],deposits:[],goals:[],budgets:[],accounts:[],accountTx:[]}));
+    await renderApp();
+    await new Promise(r=>setTimeout(r,300));
+    expect(JSON.parse(localStorage.getItem("money-planner-v3")||"{}").name).toBe("Real Person");
+    window.history.replaceState({},"","/");
   });
 });

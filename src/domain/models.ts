@@ -10,6 +10,8 @@ export interface Account {
   institution?: string;
   opening: number;
   createdAt?: number;
+  /** Present when the account is linked read-only to a bank through Mono. */
+  mono?: { id: string; balance?: number; lastSync?: number; ignored?: string[] };
 }
 export interface AccountActivity {
   id: string;
@@ -22,6 +24,8 @@ export interface AccountActivity {
   toId?: string;
   category?: string;
   createdAt?: number;
+  /** Bank transaction id when imported from a linked account. */
+  externalId?: string;
 }
 export interface LegacyExpense { p: number; a: number; n?: string; c?: string; t?: number; rid?: string }
 export interface ExtraIncome { p: number; a: number; n?: string; t?: number; rid?: string }

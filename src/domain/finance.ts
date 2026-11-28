@@ -26,8 +26,29 @@ export function monthlyTotals(s: LegacyAppState, period: number): MonthlyTotals 
   return {period,income,expenses,goals,available:income-expenses-goals,categories,expenseCategories};
 }
 export function accountBalance(s: LegacyAppState, id: string): number {
-  const account=(s.accounts||[]).find(a=>a.id===id); if(!account)return 0; let balance=Number(account.opening)||0;
+  const account=(s.accounts||[]).find(a=>a.id===id); if(!account)return 0; if(account.mono&&typeof account.mono.balance==="number")return account.mono.balance; let balance=Number(account.opening)||0;
   (s.accountTx||[]).forEach(x=>{const n=Number(x.amount)||0;if(x.type==="income"&&x.accountId===id)balance+=n;else if(x.type==="expense"&&x.accountId===id)balance-=n;else if(x.type==="transfer"&&x.fromId===id)balance-=n;else if(x.type==="transfer"&&x.toId===id)balance+=n;}); return balance;
+}
+export interface BankSnapshotInput { balance: number | null; transactions: { id: string; description: string; amount: number; type: "income" | "expense"; date: string; category?: string }[]; syncedAt?: number }
+/** Applies a read-only bank sync to a state draft. Returns how many new transactions were imported. */
+export function applyBankSync(s: LegacyAppState, accountId: string, snap: BankSnapshotInput): number {
+  const account=(s.accounts||[]).find(a=>a.id===accountId); if(!account||!account.mono)return 0;
+  const ignored=new Set(account.mono.ignored||[]); const have=new Set((s.accountTx||[]).filter(x=>x.accountId===accountId&&x.externalId).map(x=>x.externalId));
+  let added=0; s.accountTx=s.accountTx||[];
+  for(const t of snap.transactions){ if(have.has(t.id)||ignored.has(t.id))continue; have.add(t.id); added++;
+    s.accountTx.push({id:`bank-${accountId}-${t.id}`,externalId:t.id,type:t.type,amount:t.amount,description:t.description,date:t.date,accountId,category:t.type==="expense"?"Other":undefined,createdAt:Date.now()}); }
+  if(typeof snap.balance==="number")account.mono.balance=snap.balance; account.mono.lastSync=snap.syncedAt||Date.now(); return added;
+}
+/** Stops syncing an account but keeps its history and its current balance. */
+export function unlinkBankAccount(s: LegacyAppState, id: string): boolean {
+  const account=(s.accounts||[]).find(a=>a.id===id); if(!account?.mono)return false;
+  const balance=accountBalance(s,id); delete account.mono;
+  let net=0; (s.accountTx||[]).forEach(x=>{const n=Number(x.amount)||0;if(x.type==="income"&&x.accountId===id)net+=n;else if(x.type==="expense"&&x.accountId===id)net-=n;else if(x.type==="transfer"&&x.fromId===id)net-=n;else if(x.type==="transfer"&&x.toId===id)net+=n;});
+  account.opening=Math.round((balance-net)*100)/100; return true;
+}
+/** Linked accounts whose last sync is older than maxAgeMs (or never). */
+export function accountsDueForSync(s: LegacyAppState, now: number, maxAgeMs: number): Account[] {
+  return (s.accounts||[]).filter(a=>a.mono&&now-(a.mono.lastSync||0)>=maxAgeMs);
 }
 export function goalBalance(s: LegacyAppState, id: string, period = Infinity): number { return (s.deposits||[]).filter(x=>x.g===id&&x.p<=period).reduce((n,x)=>n+(Number(x.a)||0),0); }
 export function budgetRows(s: LegacyAppState, period: number) {

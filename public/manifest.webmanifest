@@ -2,6 +2,7 @@
   "name": "Trackee",
   "short_name": "Trackee",
   "description": "A private, local-first Trackee app for income, spending, budgets and savings goals. Your financial records stay on this device.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

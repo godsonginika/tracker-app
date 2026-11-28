@@ -84,7 +84,8 @@ export function startPwaFeatures() {
   });
 
   if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
-  window.addEventListener("load", function () {
+  // The app mounts after the page "load" event has usually fired, so register immediately in that case.
+  function registerWorker() {
     navigator.serviceWorker.register("./sw.js").then(function (registration) {
       function checkWaiting() {
         if (registration.waiting && navigator.serviceWorker.controller) {
@@ -107,5 +108,7 @@ export function startPwaFeatures() {
         window.location.reload();
       });
     }).catch(function () {});
-  });
+  }
+  if (document.readyState === "complete") registerWorker();
+  else window.addEventListener("load", registerWorker);
 }
