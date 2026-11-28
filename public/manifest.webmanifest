@@ -30,8 +30,8 @@
   ],
   "shortcuts": [
     {
-      "name": "Transactions",
-      "short_name": "Transactions",
+      "name": "Spending",
+      "short_name": "Spending",
       "url": "./#spend",
       "icons": [
         {
