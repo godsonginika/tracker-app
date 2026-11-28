@@ -86,14 +86,14 @@ describe("Tracker screen workflows", () => {
     expect(await screen.findByText("Savings for Emergency fund")).toBeTruthy();
   });
 
-  it("creates and applies a repeating expense once per month", async () => {
+  it("creates and applies a reoccurring expense once per month", async () => {
     const year=2026,month=10,period=year*12+month;
     localStorage.setItem("money-planner-v3", JSON.stringify({name:"Test",setupDone:true,salary:1000,salaryHist:[{p:period,a:1000}],year,sel:month,expenses:[],extras:[],deposits:[],goals:[],budgets:[],recurring:[],skips:[],accounts:[],accountTx:[]}));
     await renderApp();
     location.hash="#spend";window.dispatchEvent(new HashChangeEvent("hashchange"));
     fireEvent.click(await screen.findByRole("button",{name:"Add"}));
     fireEvent.click(screen.getByRole("button",{name:"Expense"}));
-    expect(screen.getByRole("listbox",{name:"Repeating item type"})).toBeTruthy();
+    expect(screen.getByRole("listbox",{name:"Reoccurring expense type"})).toBeTruthy();
     fireEvent.click(screen.getByRole("option",{name:"Extra income"}));
     fireEvent.click(screen.getByRole("button",{name:"Extra income"}));
     fireEvent.click(screen.getByRole("option",{name:"Expense"}));
@@ -102,27 +102,27 @@ describe("Tracker screen workflows", () => {
     fireEvent.change(screen.getByLabelText("New category name"),{target:{value:"Housing"}});
     fireEvent.click(screen.getByRole("button",{name:"Add category"}));
     fireEvent.change(screen.getByLabelText("Amount each month"),{target:{value:"400"}});
-    fireEvent.click(screen.getByRole("button",{name:"Add repeating item"}));
+    fireEvent.click(screen.getByRole("button",{name:"Add reoccurring expense"}));
     await waitFor(()=>expect(JSON.parse(localStorage.getItem("money-planner-v3")||"{}").recurring).toHaveLength(1));
-    const repeatRow=await screen.findByRole("button",{name:"Show repeating item details for Rent"});
+    const repeatRow=await screen.findByRole("button",{name:"Show reoccurring expense details for Rent"});
     expect(screen.queryByRole("button",{name:"Pause"})).toBeNull();
     fireEvent.click(repeatRow);
     expect(screen.getByRole("button",{name:"Pause"})).toBeTruthy();
     expect(screen.getByRole("button",{name:"Edit"})).toBeTruthy();
     expect(screen.getByRole("button",{name:"Delete"})).toBeTruthy();
-    fireEvent.click(screen.getByRole("button",{name:"Add repeating expenses to this month"}));
+    fireEvent.click(screen.getByRole("button",{name:"Add reoccurring expenses to this month"}));
     await waitFor(()=>expect(JSON.parse(localStorage.getItem("money-planner-v3")||"{}").expenses).toHaveLength(1));
     expect(JSON.parse(localStorage.getItem("money-planner-v3")||"{}").extras).toHaveLength(0);
-    fireEvent.click(screen.getByRole("button",{name:"Add repeating expenses to this month"}));
+    fireEvent.click(screen.getByRole("button",{name:"Add reoccurring expenses to this month"}));
     expect(JSON.parse(localStorage.getItem("money-planner-v3")||"{}").expenses).toHaveLength(1);
   });
 
-  it("edits a repeating rule without rewriting an already-recorded copy", async () => {
+  it("edits a reoccurring rule without rewriting an already-recorded copy", async () => {
     const period=2026*12+10;
     localStorage.setItem("money-planner-v3", JSON.stringify({name:"Test",setupDone:true,salary:1000,year:2026,sel:10,expenses:[{p:period,a:400,n:"Rent",c:"Housing",rid:"repeat-1",t:1}],extras:[],deposits:[],goals:[],budgets:[],recurring:[{id:"repeat-1",kind:"exp",n:"Rent",c:"Housing",a:400,mode:"fixed"}],skips:[],accounts:[],accountTx:[]}));
     await renderApp();
     location.hash="#spend";window.dispatchEvent(new HashChangeEvent("hashchange"));
-    fireEvent.click(await screen.findByRole("button",{name:"Show repeating item details for Rent"}));
+    fireEvent.click(await screen.findByRole("button",{name:"Show reoccurring expense details for Rent"}));
     fireEvent.click(await screen.findByRole("button",{name:"Edit"}));
     fireEvent.change(screen.getByLabelText("Description"),{target:{value:"Apartment rent"}});
     fireEvent.change(screen.getByLabelText("Amount each month"),{target:{value:"450"}});
@@ -192,5 +192,18 @@ describe("Tracker screen workflows", () => {
     await new Promise(r=>setTimeout(r,300));
     expect(JSON.parse(localStorage.getItem("money-planner-v3")||"{}").name).toBe("Real Person");
     window.history.replaceState({},"","/");
+  });
+
+  it("opens the header menu with Insights, Settings and Sample data", async () => {
+    localStorage.setItem("money-planner-v3", JSON.stringify({name:"Zara",setupDone:true,salary:1,salaryHist:[],year:2026,sel:10,expenses:[],extras:[],deposits:[],goals:[],budgets:[],accounts:[],accountTx:[]}));
+    await renderApp();
+    const button=await screen.findByRole("button",{name:"Menu"});
+    expect(button.textContent).toBe("Z");
+    fireEvent.click(button);
+    expect(screen.getByRole("menuitem",{name:"Insights"})).toBeTruthy();
+    expect(screen.getByRole("menuitem",{name:"Settings"})).toBeTruthy();
+    expect(screen.getByRole("menuitem",{name:"Sample data"})).toBeTruthy();
+    fireEvent.keyDown(window,{key:"Escape"});
+    await waitFor(()=>expect(screen.queryByRole("menu")).toBeNull());
   });
 });
