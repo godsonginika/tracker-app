@@ -34,6 +34,24 @@ describe("Tracker screen workflows", () => {
     expect(screen.getByRole("button",{name:"Delete"})).toBeTruthy();
   });
 
+  it("adds extra income as a percentage of monthly salary, including a repeating one", async () => {
+    const year=2026, month=10, period=year*12+month;
+    localStorage.setItem("money-planner-v3", JSON.stringify({name:"Test",setupDone:true,salary:650000,salaryHist:[{p:period,a:650000}],year,sel:month,expenses:[],extras:[],deposits:[],goals:[],budgets:[],accounts:[],accountTx:[],recurring:[]}));
+    await renderApp();
+    location.hash="#spend";window.dispatchEvent(new HashChangeEvent("hashchange"));
+    fireEvent.click(await screen.findByRole("button",{name:"Add extra income"}));
+    fireEvent.change(screen.getByLabelText("Source"),{target:{value:"13th month salary"}});
+    fireEvent.click(screen.getByRole("button",{name:"Percentage of monthly salary"}));
+    fireEvent.change(screen.getByRole("textbox",{name:/Amount|Contribution/}) ,{target:{value:"20"}});
+    expect(screen.getByText(/20% of your monthly salary/).textContent).toContain("₦130,000");
+    fireEvent.click(screen.getByLabelText("Repeat every month"));
+    fireEvent.click(screen.getByRole("button",{name:"Save income"}));
+    await waitFor(()=>expect(JSON.parse(localStorage.getItem("money-planner-v3")||"{}").extras).toHaveLength(1));
+    const saved=JSON.parse(localStorage.getItem("money-planner-v3")||"{}");
+    expect(saved.extras[0]).toMatchObject({p:period,n:"13th month salary",a:130000});
+    expect(saved.recurring[0]).toMatchObject({kind:"inc",mode:"pct",pct:20});
+  });
+
   it("runs first-use setup and saves the initial name and salary history", async () => {
     await renderApp();
     await screen.findByLabelText("Your name");
@@ -77,7 +95,8 @@ describe("Tracker screen workflows", () => {
     location.hash="#goals";window.dispatchEvent(new HashChangeEvent("hashchange"));
     const goalCard=await screen.findByRole("button",{name:/Emergency fund: 0% saved/});
     fireEvent.click(goalCard);
-    expect(goalCard.getAttribute("aria-expanded")).toBe("true");
+    expect(await screen.findByRole("dialog")).toBeTruthy();
+    expect(goalCard.getAttribute("aria-expanded")).toBeNull();
     expect(screen.getByRole("textbox",{name:"Contribution to Emergency fund"})).toBeTruthy();
     fireEvent.change(screen.getByRole("textbox",{name:"Contribution to Emergency fund"}),{target:{value:"300000"}});
     fireEvent.click(screen.getByRole("button",{name:"Add money"}));

@@ -1395,7 +1395,7 @@ input, select, textarea { border-radius: 10px; }
 a:focus-visible,[role="button"][tabindex="0"]:focus-visible{outline:3px solid var(--c-save);outline-offset:3px}
 button:disabled{cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  *,*::before,*::after{scroll-behavior:auto!important}
 }
 .vault-notice{
   padding:10px 13px;border:1px solid var(--edge);border-radius:13px;
@@ -2358,3 +2358,85 @@ button, input, select, textarea, label.btn { font-family: inherit; font-size: in
 @media (prefers-reduced-motion:reduce){:root .period-pop{animation:fx-fade-soft .2s ease both}}
 :root .analysis-bar{position:relative;z-index:30}
 :root:root .period-pop{background-color:#fff !important;background-image:linear-gradient(var(--modalbg),var(--modalbg)) !important;backdrop-filter:none;-webkit-backdrop-filter:none}
+:root .goal-sheet-balance{display:flex;align-items:baseline;gap:8px;margin:2px 0 14px}:root .goal-sheet-balance strong{font-size:26px}:root .goal-sheet-balance span{color:var(--muted)}:root .goal-sheet .goal-contribute{margin:0 0 14px}
+/* goal cards keep the same width whether there is one goal or many (empty columns stay reserved) */
+:root:root .pockets{grid-template-columns:repeat(auto-fill,minmax(min(100%,319px),1fr))}
+@media(max-width:680px){:root:root .pockets{grid-template-columns:minmax(0,1fr)}}
+/* goal popup: clean layout */
+:root .goal-sheet{display:grid;gap:20px;margin-top:4px}
+:root .goal-sheet-amount{display:grid;gap:2px}
+:root .goal-sheet-label{font-size:var(--fs-sm,13px);color:var(--muted);font-weight:600}
+:root .goal-sheet-amount strong{font-size:34px;line-height:1.15;letter-spacing:-.01em}
+:root .goal-sheet-of{color:var(--muted);font-size:var(--fs-md,15px)}
+:root .goal-sheet-progress{display:grid;gap:8px}
+:root .goal-sheet-bar{height:10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+:root .goal-sheet-bar span{display:block;height:100%;border-radius:inherit;background:var(--c-save);transition:width .3s ease}
+:root .goal-sheet-meta{display:flex;justify-content:space-between;gap:10px;font-size:var(--fs-sm,13px);color:var(--muted);font-weight:600}
+:root .goal-sheet-form{display:grid;gap:8px}
+:root .goal-sheet-form label{font-size:var(--fs-sm,13px);font-weight:600;color:var(--muted)}
+:root .goal-sheet-field{display:flex;align-items:center;gap:8px;padding:0 16px;min-height:54px;border:1px solid var(--edge);border-radius:16px;background:var(--field);transition:border-color .18s ease,box-shadow .18s ease}
+:root .goal-sheet-field:focus-within{border-color:var(--c-save);box-shadow:0 0 0 3px color-mix(in srgb,var(--c-save) 22%,transparent)}
+:root .goal-sheet-field span{font-size:20px;font-weight:700;color:var(--muted)}
+:root .goal-sheet-field input{flex:1;min-width:0;width:100%;min-height:0;padding:0;border:0;outline:0;background:transparent;box-shadow:none;color:var(--ink);font:inherit;font-size:22px;font-weight:700}
+:root .goal-sheet-field input::placeholder{color:color-mix(in srgb,var(--muted) 70%,transparent);font-weight:600}
+:root .goal-sheet-add{width:100%;min-height:52px;margin-top:4px;border-radius:16px;font-size:var(--fs-base,16px);font-weight:700;transition:transform .12s ease,filter .18s ease,opacity .18s ease}
+:root .goal-sheet-add:not(:disabled):hover{filter:brightness(1.06)}
+:root .goal-sheet-add:not(:disabled):active{transform:scale(.98)}
+:root .goal-sheet-links{display:flex;justify-content:center;gap:28px;padding-top:14px;border-top:1px solid var(--line)}
+:root .goal-sheet-links button{padding:8px 4px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:var(--fs-md,15px);font-weight:600;cursor:pointer;transition:color .18s ease}
+:root .goal-sheet-links button:hover{color:var(--ink)}
+:root .goal-sheet-links button.danger{color:var(--warn)}
+:root .goal-sheet-links button.danger:hover{filter:brightness(.9)}
+:root:root .react-modal .mcard{background-color:#fff !important;background-image:linear-gradient(var(--modalbg),var(--modalbg)) !important;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* "New goal" / "Add place" style buttons: solid green with white text in light mode, like Connect bank (dashed look stays for dark mode) */
+:root[data-theme="light"] .catchip.catadd,:root[data-theme="light"] .category-chip-new{border-style:solid;border-color:#34D399;background:#34D399;color:#fff;font-weight:600;box-shadow:0 10px 24px -10px rgba(52,211,153,.7),inset 0 1px 0 rgba(255,255,255,.35);transition:filter .18s ease,transform .12s ease,box-shadow .18s ease}
+:root[data-theme="light"] .catchip.catadd:hover,:root[data-theme="light"] .category-chip-new:hover{filter:brightness(1.06);color:#fff}
+:root[data-theme="light"] .catchip.catadd:active,:root[data-theme="light"] .category-chip-new:active{transform:scale(.97)}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme]) .catchip.catadd,:root:not([data-theme]) .category-chip-new{border-style:solid;border-color:#34D399;background:#34D399;color:#fff}
+}
+/* category chips: selected state is obvious (ring, tint, check) and chips never change size */
+:root .category-chip i{position:relative;width:16px;height:16px;margin:-3px -3px -3px -3px;border-radius:50%;background:radial-gradient(circle,var(--category-tone) 0 4.5px,transparent 5px);transition:background .16s ease}
+:root .category-chip.selected{border-color:var(--category-tone);background:color-mix(in srgb,var(--category-tone) 24%,var(--field));color:var(--ink);box-shadow:inset 0 0 0 1px var(--category-tone),0 3px 12px color-mix(in srgb,var(--category-tone) 28%,transparent)}
+:root .category-chip.selected i{background:var(--category-tone)}
+:root .category-chip.selected i::after{content:"";position:absolute;left:5.5px;top:2.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+/* Spent | Income: one pill switch, same look as Insights | Reports */
+:root .view-switch{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--cardedge);border-radius:999px;background:var(--glass)}
+:root .view-switch button{padding:7px 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:var(--fs-md);font-weight:600;cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+:root .view-switch button:hover{color:var(--ink)}
+:root .view-switch button[aria-pressed="true"]{color:var(--ink);background:color-mix(in srgb,var(--c-save) 18%,var(--field));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c-save) 55%,transparent)}
+:root .view-switch button:focus-visible{outline:2px solid var(--c-save);outline-offset:2px}
+:root .cardhead:has(.view-switch){align-items:center;gap:12px}
+@media (max-width:680px){
+  :root .cardhead:has(.view-switch){flex-wrap:wrap}
+  :root .cardhead:has(.view-switch) .view-switch{display:flex;width:100%}
+  :root .cardhead:has(.view-switch) .view-switch button{flex:1;min-height:40px;padding:0 12px}
+}
+/* Insights cards: same top edge, each card only as tall as its content */
+:root .insight-grid{align-items:start}
+:root .insight-grid>.card2{margin-top:0;margin-bottom:0}
+:root .report-grid>.card2{margin-top:0}
+/* modal forms: one consistent type scale (title 18, labels 14, field text 14, placeholders light) */
+:root:root .react-modal .mcard h2{font-size:18px;font-weight:700;letter-spacing:-.01em}
+:root:root .react-modal .account-form .field>span,:root:root .react-modal .account-form label.field>span{font-size:var(--fs-base);font-weight:600;color:var(--muted);letter-spacing:0}
+:root:root .react-modal .account-form input:not([type=checkbox]),:root:root .react-modal .account-form select,:root:root .react-modal .account-form textarea{font-size:var(--fs-base);font-weight:500;letter-spacing:0}
+:root:root .react-modal .account-form input::placeholder{font-weight:400;color:color-mix(in srgb,var(--muted) 75%,transparent);opacity:1}
+@media (max-width:680px){:root:root .react-modal .account-form input:not([type=checkbox]),:root:root .react-modal .account-form select,:root:root .react-modal .account-form textarea{font-size:16px}}
+/* amount box with the ₦ | % switch: a single container, no box inside a box */
+:root:root .react-modal .repeat-amount-field{display:flex;align-items:center;gap:8px;min-height:48px;padding:3px 4px 3px 12px;border:1px solid var(--edge);border-radius:14px;background:var(--field)}
+:root:root .react-modal .repeat-amount-field:focus-within{padding:3px 4px 3px 12px;border:1px solid var(--c-save);box-shadow:0 0 0 3px color-mix(in srgb,var(--c-save) 22%,transparent)}
+:root:root .react-modal .repeat-amount-field input,:root:root .react-modal .repeat-amount-field .repeat-amount-input{flex:1;min-width:0;min-height:0;height:auto;padding:0;border:0;border-radius:0;background:transparent !important;box-shadow:none;outline:0;font-size:var(--fs-base);font-weight:500;letter-spacing:0}
+@media (max-width:680px){:root:root .react-modal .repeat-amount-field input,:root:root .react-modal .repeat-amount-field .repeat-amount-input{font-size:16px}}
+:root:root .react-modal .repeat-mode-toggle{gap:2px;padding:3px;border-radius:999px}
+:root:root .react-modal .repeat-mode-toggle button{min-width:34px;min-height:32px;padding:0 10px;font-size:var(--fs-base);font-weight:600}
+:root:root .react-modal .account-form label.check-row,:root:root .react-modal .account-form label.check-row span{font-size:var(--fs-base);font-weight:500}
+:root:root .react-modal .account-form input,:root:root .react-modal .account-form select{-webkit-backdrop-filter:none;backdrop-filter:none}
+:root:root .react-modal .repeat-amount-field{height:48px;min-height:48px;box-sizing:border-box}
+:root .place-actions{display:flex;align-items:center;gap:4px;flex:none}
+:root .account-row:has(.place-actions){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px}
+:root .account-row:has(.place-actions) .account-row-main{min-width:0}
+@media (max-width:680px){:root .account-row:has(.place-actions){gap:10px}:root .place-actions{flex-direction:column;gap:2px}}
+/* screen-to-screen fade: slow and clearly visible (the screen container is re-created on every screen change so it replays) */
+@keyframes screen-fade-in{from{opacity:0}to{opacity:1}}
+:root:root .native-view{animation:screen-fade-in .7s ease-in-out both}
+@media (prefers-reduced-motion:reduce){:root:root .native-view{animation:screen-fade-in .7s ease-in-out both}}
