@@ -1,5 +1,5 @@
 /* Tracker 2.0.15 — transactional data-layer hardening PWA service worker. */
-var VERSION = "tracker-v18";
+var VERSION = "tracker-v19";
 var SHELL = [
   "./",
   "./index.html",
